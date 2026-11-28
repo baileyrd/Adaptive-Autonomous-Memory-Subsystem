@@ -1,0 +1,57 @@
+name: Frozen fusion decision trial (#109)
+
+on:
+  push:
+    branches: [research/109-fusion-decisions]
+    paths: [.github/workflows/fusion-decisions.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  trial:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    env:
+      PYTHONPATH: src
+      PYTHONHASHSEED: "0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Stage pinned artifacts
+        run: |
+          mkdir -p /tmp/fusion-trial
+          cd /tmp/fusion-trial
+          curl -fLsS --retry 2 --max-time 300 https://github.com/ggml-org/llama.cpp/releases/download/b6500/llama-b6500-bin-ubuntu-x64.zip -o cli.zip
+          unzip -q cli.zip
+          curl -fLsS --retry 2 --max-time 600 https://huggingface.co/Qwen/Qwen2.5-3B-Instruct-GGUF/resolve/main/qwen2.5-3b-instruct-q4_k_m.gguf -o model.gguf
+          cd "$GITHUB_WORKSPACE"
+          python scripts/prepare_static_embedder.py potion-base-8m /tmp/fusion-trial/potion
+      - name: Execute one frozen pass
+        run: |
+          python scripts/evaluate_fusion_decisions.py \
+            --cli /tmp/fusion-trial/build/bin/llama-cli \
+            --model /tmp/fusion-trial/model.gguf --potion /tmp/fusion-trial/potion \
+            --output fusion-decisions.json
+      - name: Publish trace checksum and portable copy
+        if: always()
+        run: |
+          if [ -f fusion-decisions.json ]; then
+            sha256sum fusion-decisions.json
+            python - <<'PY'
+          import base64, gzip
+          from pathlib import Path
+
+          trace = Path("fusion-decisions.json").read_bytes()
+          payload = base64.b64encode(gzip.compress(trace, mtime=0)).decode()
+          for index in range(0, len(payload), 6000):
+              print(f"::notice title=Fusion trace {index // 6000:03}::{payload[index:index + 6000]}")
+          PY
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fusion-decisions
+          path: fusion-decisions.json
