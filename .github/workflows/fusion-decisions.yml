@@ -1,9 +1,7 @@
 name: Frozen fusion decision trial (#109)
 
 on:
-  push:
-    branches: [research/109-fusion-decisions]
-    paths: [.github/workflows/fusion-decisions.yml]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -63,8 +61,8 @@ jobs:
 
           trace = Path("fusion-decisions.json").read_bytes()
           payload = base64.b64encode(gzip.compress(trace, mtime=0)).decode()
-          for index in range(0, len(payload), 6000):
-              print(f"::notice title=Fusion trace {index // 6000:03}::{payload[index:index + 6000]}")
+          for index in range(0, len(payload), 3000):
+              print(f"::notice title=Fusion trace {index // 3000:03}::{payload[index:index + 3000]}")
           PY
           fi
       - uses: actions/upload-artifact@v4
