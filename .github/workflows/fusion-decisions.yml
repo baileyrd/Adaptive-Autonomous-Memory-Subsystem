@@ -26,7 +26,45 @@ jobs:
           cd /tmp/fusion-trial
           curl -fLsS --retry 2 --max-time 300 https://github.com/ggml-org/llama.cpp/releases/download/b6500/llama-b6500-bin-ubuntu-x64.zip -o cli.zip
           unzip -q cli.zip
-          curl -fLsS --retry 2 --max-time 600 https://huggingface.co/Qwen/Qwen2.5-3B-Instruct-GGUF/resolve/main/qwen2.5-3b-instruct-q4_k_m.gguf -o model.gguf
+          model_path=$(python - <<'PYMODEL'
+          import concurrent.futures
+          import json
+          import urllib.request
+
+          PIN = "48f4925de3417c3e259c5b460024ec9907458c52c9a7aab81269a4befd473e5e"
+          HUB = "https://huggingface.co"
+
+          def read(path):
+              with urllib.request.urlopen(HUB + path, timeout=15) as response:
+                  return json.load(response)
+
+          def match(ref):
+              try:
+                  repo = read("/api/models/" + ref + "?blobs=true")
+                  for entry in repo["siblings"]:
+                      if (entry.get("lfs") or {}).get("sha256") == PIN:
+                          return repo["id"], repo["sha"], entry["rfilename"]
+              except (OSError, KeyError):
+                  return None
+
+          found = read("/api/models?search=Qwen2.5-3B-Instruct-GGUF&limit=100")
+          candidates = list(dict.fromkeys([
+              "Qwen/Qwen2.5-3B-Instruct-GGUF",
+              "bartowski/Qwen2.5-3B-Instruct-GGUF",
+              "lmstudio-community/Qwen2.5-3B-Instruct-GGUF",
+              "unsloth/Qwen2.5-3B-Instruct-GGUF",
+              *(row["id"] for row in found),
+          ]))
+          with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
+              for candidate in pool.map(match, candidates):
+                  if candidate:
+                      print("/".join((candidate[0], "resolve", *candidate[1:])))
+                      break
+              else:
+                  raise SystemExit(f"No exact model pin among {len(candidates)} repository manifests")
+          PYMODEL
+          )
+          curl -fLsS --retry 2 --max-time 600 "https://huggingface.co/$model_path" -o model.gguf
           cd "$GITHUB_WORKSPACE"
           python scripts/prepare_static_embedder.py potion-base-8m /tmp/fusion-trial/potion
       - name: Execute one frozen pass
