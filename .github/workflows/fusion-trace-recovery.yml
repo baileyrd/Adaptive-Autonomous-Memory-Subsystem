@@ -1,0 +1,30 @@
+name: Recover frozen fusion trace
+
+on:
+  push:
+    branches: [research/109-fusion-decisions]
+    paths: [.github/workflows/fusion-trace-recovery.yml]
+
+permissions:
+  actions: read
+
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Recover existing archive without inference
+        run: |
+          gh run download 46197530590 -R "$GITHUB_REPOSITORY" -n fusion-decisions
+          python - <<'PY'
+          import base64, gzip, hashlib
+          from pathlib import Path
+
+          trace = Path("fusion-decisions.json").read_bytes()
+          print(f"::notice title=Trace SHA256::{hashlib.sha256(trace).hexdigest()}")
+          payload = base64.b64encode(gzip.compress(trace, mtime=0)).decode()
+          for index in range(0, len(payload), 3000):
+              print(f"::notice title=Fusion trace {index // 3000:03}::{payload[index:index + 3000]}")
+          PY
