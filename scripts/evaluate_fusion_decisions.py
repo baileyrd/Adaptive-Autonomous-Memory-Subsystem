@@ -12,6 +12,7 @@ from tempfile import TemporaryDirectory
 from evaluate_heldout import audit_packet, opened
 from evaluate_interrupted_coding import FLAGS, PINS
 from evaluate_semantic import timestamp
+from evaluate_shipment_actor import response_text
 from offline_experiment import TOP_K, replay
 
 from aams.ranking import LexicalRanking
@@ -151,7 +152,9 @@ def prepare(groups, encoder):
 def score(row, gold):
     support = row["scope"] + "-observation"
     ids = {citation["evidence_id"] for citation in row["packet"]["citations"]}
-    output = re.fullmatch(r'\{"choice":"([ABC])","citation":"([a-z-]+)"\}', row["stdout"].strip())
+    output = re.fullmatch(
+        r'\{"choice":"([ABC])","citation":"([a-z-]+)"\}', response_text(row["stdout"])
+    )
     choice, citation = output.groups() if output else (None, None)
     return dict(
         gold=gold,
