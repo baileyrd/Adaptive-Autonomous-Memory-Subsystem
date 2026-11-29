@@ -1,0 +1,51 @@
+name: Frozen worker operating envelope
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    env:
+      PYTHONPATH: src
+      PYTHONHASHSEED: "0"
+      SQUAD: https://raw.githubusercontent.com/rajpurkar/SQuAD-explorer/eee5fdbf62f8613a7812b03419e6b29617b74fd1/dataset
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Stage pinned input artifacts
+        run: |
+          mkdir -p /tmp/aams-envelope
+          for split in dev train; do
+            curl -fsSL --retry 2 --max-time 60 "$SQUAD/$split-v1.1.json" -o "/tmp/aams-envelope/$split.json"
+          done
+          python scripts/prepare_static_embedder.py potion-base-8m /tmp/aams-envelope/potion
+      - name: Execute one frozen pass
+        run: |
+          if ! timeout 12m python scripts/benchmark_worker_envelope.py \
+            --dev /tmp/aams-envelope/dev.json --train /tmp/aams-envelope/train.json \
+            --model /tmp/aams-envelope/potion --output /tmp/aams-envelope/raw.json \
+            2>/tmp/aams-envelope/error.log; then
+            tail -n 15 /tmp/aams-envelope/error.log | while IFS= read -r line; do echo "::error::$line"; done
+            exit 1
+          fi
+          if [ -s /tmp/aams-envelope/error.log ]; then
+            tail -n 15 /tmp/aams-envelope/error.log | while IFS= read -r line; do echo "::notice::$line"; done
+          fi
+      - name: Compress complete or partial measurements
+        if: always()
+        run: |
+          if [ -f /tmp/aams-envelope/raw.json ]; then
+            gzip -n -c /tmp/aams-envelope/raw.json > /tmp/aams-envelope/worker-envelope-raw.json.gz
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: worker-envelope-raw
+          path: /tmp/aams-envelope/worker-envelope-raw.json.gz
