@@ -1,0 +1,46 @@
+name: Frozen worker operating envelope
+
+on:
+  push:
+    branches: [research/107-108-worker-envelope]
+    paths: [.github/workflows/worker-envelope.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    env:
+      PYTHONPATH: src
+      PYTHONHASHSEED: "0"
+      SQUAD: https://raw.githubusercontent.com/rajpurkar/SQuAD-explorer/eee5fdbf62f8613a7812b03419e6b29617b74fd1/dataset
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Stage pinned input artifacts
+        run: |
+          mkdir -p /tmp/aams-envelope
+          for split in dev train; do
+            curl -fsSL --retry 2 --max-time 60 "$SQUAD/$split-v1.1.json" -o "/tmp/aams-envelope/$split.json"
+          done
+          python scripts/prepare_static_embedder.py potion-base-8m /tmp/aams-envelope/potion
+      - name: Execute one frozen pass
+        run: |
+          timeout 12m python scripts/benchmark_worker_envelope.py             --dev /tmp/aams-envelope/dev.json --train /tmp/aams-envelope/train.json             --model /tmp/aams-envelope/potion --output /tmp/aams-envelope/raw.json
+          gzip -n -c /tmp/aams-envelope/raw.json > docs/audit/worker-envelope-raw.json.gz
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: worker-envelope
+          path: docs/audit/worker-envelope-raw.json.gz
+      - name: Preserve trace on the research branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/audit/worker-envelope-raw.json.gz
+          git commit -m 'Archive the frozen worker benchmark samples'
+          git push origin HEAD:refs/heads/research/107-108-worker-envelope
