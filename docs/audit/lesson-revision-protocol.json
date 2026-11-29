@@ -1,0 +1,13 @@
+{
+  "fields": ["items", "capacity", "occupied", "drain", "deadline"],
+  "cases": [
+    ["film-sleeves-1", "short", [3, 8, 5, 6, 4]],
+    ["film-sleeves-2", "short", [2, 6, 3, 5, 3]],
+    ["film-sleeves-3", "short", [2, 7, 5, 4, 3]],
+    ["coil-transfer-1", "overload", [9, 8, 5, 3, 10]],
+    ["coil-transfer-2", "overload", [12, 6, 4, 2, 13]],
+    ["coil-transfer-3", "overload", [3, 7, 5, 4, 4]]
+  ],
+  "replay_case": "film-sleeves-1",
+  "protocol": "Decide both arms on identical inputs before running either action. Use the original simulator and winners function: zero drops and deadline met qualify, then minimize elapsed ticks. All tied winners count as correct. Report equal chosen outcomes separately from ties between possible actions. A delay is ticks above the fastest qualifying action for a qualifying choice. Success requires fewer short-job delay ticks, zero revised overload drops, no new deadline miss on any pair and no new drop on any pair. Report each regression, tie and failed gate. No retuning."
+}
