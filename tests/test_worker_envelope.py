@@ -7,6 +7,9 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
+if sys.platform != "linux":
+    raise unittest.SkipTest("Worker envelope benchmark requires Linux process accounting")
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 import benchmark_worker_envelope as bench  # noqa: E402
