@@ -1,4 +1,4 @@
-name: Frozen worker operating envelope
+name: Recover isolated build footprints
 
 on:
   push:
@@ -30,23 +30,23 @@ jobs:
           python scripts/prepare_static_embedder.py potion-base-8m /tmp/aams-envelope/potion
       - name: Execute one frozen pass
         run: |
-          if ! timeout 12m python scripts/benchmark_worker_envelope.py             --dev /tmp/aams-envelope/dev.json --train /tmp/aams-envelope/train.json             --model /tmp/aams-envelope/potion --output /tmp/aams-envelope/raw.json 2>/tmp/aams-envelope/error.log; then
+          if ! timeout 12m python scripts/benchmark_worker_envelope.py             --dev /tmp/aams-envelope/dev.json --train /tmp/aams-envelope/train.json             --build-only --model /tmp/aams-envelope/potion --output /tmp/aams-envelope/raw.json 2>/tmp/aams-envelope/error.log; then
             tail -n 15 /tmp/aams-envelope/error.log | while IFS= read -r line; do echo "::error::$line"; done
             exit 1
           fi
           if [ -s /tmp/aams-envelope/error.log ]; then
             tail -n 15 /tmp/aams-envelope/error.log | while IFS= read -r line; do echo "::notice::$line"; done
           fi
-          gzip -n -c /tmp/aams-envelope/raw.json > docs/audit/worker-envelope-raw.json.gz
+          gzip -n -c /tmp/aams-envelope/raw.json > docs/audit/worker-envelope-build.json.gz
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: worker-envelope
-          path: docs/audit/worker-envelope-raw.json.gz
+          name: worker-envelope-build
+          path: docs/audit/worker-envelope-build.json.gz
       - name: Preserve trace on the research branch
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add docs/audit/worker-envelope-raw.json.gz
-          git commit -m 'Archive the frozen worker benchmark samples'
+          git add docs/audit/worker-envelope-build.json.gz
+          git commit -m 'Archive corrected isolated build footprints'
           git push origin HEAD:refs/heads/research/107-108-worker-envelope

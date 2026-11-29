@@ -41,6 +41,13 @@ MIB = 1024 * 1024
 ENTRY_NS = int(os.environ.get("AAMS_ENVELOPE_ENTRY_NS", "0"))
 
 
+def exec_peak_kib():
+    for line in Path("/proc/self/status").read_text().splitlines():
+        if line.startswith("VmHWM:"):
+            return int(line.split()[1])
+    raise OSError("Linux process RSS high water unavailable")
+
+
 def provider_for(route, model):
     if route == "guarded":
         return DeterministicFixtureProvider(), None
@@ -87,7 +94,7 @@ def worker(route, model, fd):
                 dict(
                     vector=vector,
                     cpu_ns=process_time_ns(),
-                    peak_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+                    peak_kib=exec_peak_kib(),
                 ),
             )
 
@@ -291,7 +298,10 @@ def prepare_database(args, groups):
             "SELECT sum(pgsize) FROM dbstat WHERE name IN "
             "(SELECT name FROM sqlite_master WHERE tbl_name LIKE 'representation_%')"
         ).fetchone()[0]
-    build_peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        schema = db.execute(
+            "SELECT sql FROM sqlite_master WHERE tbl_name LIKE 'representation_%' ORDER BY name"
+        ).fetchall()
+    build_peak = exec_peak_kib()
     workload = requests(groups)
     memory = CognitiveMemory(store)
     packets = []
@@ -307,6 +317,7 @@ def prepare_database(args, groups):
         database_bytes=args.db.stat().st_size,
         index_bytes=index_bytes,
         vector_bytes=vector_bytes,
+        index_schema_sha256=sha256(json.dumps(schema).encode()).hexdigest(),
         build_peak_kib=build_peak,
         build_ns=build_ns,
         packets=packets,
@@ -416,7 +427,7 @@ def run_cell(args, groups, reference):
         warm_ns=warm_ns,
         warm_host_cpu_ns=warm_host_cpu_ns,
         warm_worker_cpu_ns=warm_worker_cpu_ns,
-        reopened_host_peak_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+        reopened_host_peak_kib=exec_peak_kib(),
     )
 
 
@@ -534,6 +545,8 @@ def run(args):
 
                     report = dict(reference=invoke("build"), cells={})
                     info["routes"][route] = report
+                    if args.build_only:
+                        continue
                     for mode in ("resident:1", "resident:2", "on-demand:1", "on-demand:2"):
                         report["cells"][mode] = invoke(mode)
                     if route == "guarded":
@@ -549,6 +562,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for option in ("dev", "train", "model", "output", "db", "groups", "reference"):
         parser.add_argument(f"--{option}", type=Path)
+    parser.add_argument("--build-only", action="store_true", help="Measure isolated build only")
     parser.add_argument("--worker", type=int)
     parser.add_argument("--child")
     parser.add_argument("--route", choices=ROUTES)
