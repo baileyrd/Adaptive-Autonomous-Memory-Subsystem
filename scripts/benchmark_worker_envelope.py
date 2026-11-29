@@ -470,6 +470,7 @@ def lifecycle(args, groups, reference):
 
 
 def run(args):
+    cgroup_limit = Path("/sys/fs/cgroup/memory.max")
     result = dict(
         source_sha=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
         platform=platform.platform(),
@@ -480,7 +481,7 @@ def run(args):
         .split("model name", 1)[-1]
         .splitlines()[0]
         .strip(),
-        cgroup_memory_max=Path("/sys/fs/cgroup/memory.max").read_text().strip(),
+        cgroup_memory_max=cgroup_limit.read_text().strip() if cgroup_limit.is_file() else None,
         address_space_limit=2 * 1024 * MIB,
         partitions={},
     )
