@@ -38,7 +38,12 @@ jobs:
           if [ -s /tmp/aams-envelope/error.log ]; then
             tail -n 15 /tmp/aams-envelope/error.log | while IFS= read -r line; do echo "::notice::$line"; done
           fi
-          gzip -n -c /tmp/aams-envelope/raw.json > /tmp/aams-envelope/worker-envelope-raw.json.gz
+      - name: Compress complete or partial measurements
+        if: always()
+        run: |
+          if [ -f /tmp/aams-envelope/raw.json ]; then
+            gzip -n -c /tmp/aams-envelope/raw.json > /tmp/aams-envelope/worker-envelope-raw.json.gz
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:

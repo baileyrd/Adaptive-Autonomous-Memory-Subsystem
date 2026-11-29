@@ -339,6 +339,7 @@ def run_cell(args, groups, reference):
     lanes = [CognitiveMemory(store), CognitiveMemory(store)]
     rows, failures = [], []
     phase = None
+    warm_at = None
 
     def dispatch(lane, index, began=None):
         access, need = workload[index]
@@ -412,7 +413,8 @@ def run_cell(args, groups, reference):
         except (RuntimeError, OSError, ValueError) as error:
             if not failures:
                 failures.append(dict(phase=phase, error=repr(error)))
-            warm_at = warm_ns = warm_host_cpu_ns = warm_worker_cpu_ns = None
+            warm_ns = perf_counter_ns() - warm_at if warm_at is not None else None
+            warm_host_cpu_ns = warm_worker_cpu_ns = None
         finally:
             for instance in workers:
                 instance.close()
@@ -480,6 +482,30 @@ def lifecycle(args, groups, reference):
     return checks
 
 
+def warm_rss_peak(cell):
+    start = cell["warm_start_ns"]
+    end = start + cell["warm_ns"]
+    return max(
+        (sample for sample in cell["memory"] if start <= sample[0] <= end),
+        key=lambda sample: sum(sample[2].values()),
+    )
+
+
+def save_result(path, result):
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    temporary.write_text(json.dumps(result, separators=(",", ":")) + "\n")
+    temporary.replace(path)
+
+
+def collect_child(command, destination, key):
+    completed = subprocess.run(command, text=True, stdout=subprocess.PIPE, timeout=180, check=False)
+    if completed.stdout.strip():
+        destination[key] = json.loads(completed.stdout)
+    completed.check_returncode()
+    if key not in destination:
+        raise ValueError("Benchmark child returned no measurement")
+
+
 def run(args):
     cgroup_limit = Path("/sys/fs/cgroup/memory.max")
     result = dict(
@@ -495,6 +521,7 @@ def run(args):
         cgroup_memory_max=cgroup_limit.read_text().strip() if cgroup_limit.is_file() else None,
         address_space_limit=2 * 1024 * MIB,
         partitions={},
+        status="incomplete",
     )
     try:
         with tempfile.TemporaryDirectory() as root:
@@ -536,26 +563,28 @@ def run(args):
                         str(reference),
                     ]
 
-                    def invoke(mode):
-                        return json.loads(
-                            subprocess.check_output(
-                                command + ["--child", mode], text=True, timeout=180
-                            )
-                        )
+                    def invoke(mode, destination, key):
+                        collect_child(command + ["--child", mode], destination, key)
+                        save_result(args.output, result)
 
-                    report = dict(reference=invoke("build"), cells={})
+                    report = dict(cells={})
                     info["routes"][route] = report
+                    invoke("build", report, "reference")
                     if args.build_only:
                         continue
                     for mode in ("resident:1", "resident:2", "on-demand:1", "on-demand:2"):
-                        report["cells"][mode] = invoke(mode)
+                        invoke(mode, report["cells"], mode)
                     if route == "guarded":
-                        report["cells"]["local:0"] = invoke("local:0")
-                    report["lifecycle"] = invoke("lifecycle")
+                        invoke("local:0", report["cells"], "local:0")
+                    invoke("lifecycle", report, "lifecycle")
     except (OSError, ValueError, subprocess.SubprocessError) as error:
         result["blocker"] = str(error)
+        print(f"Worker benchmark incomplete: {error}", file=sys.stderr)
+    else:
+        result["status"] = "complete"
     finally:
-        args.output.write_text(json.dumps(result, separators=(",", ":")) + "\n")
+        save_result(args.output, result)
+    return int(result["status"] != "complete")
 
 
 def main():
@@ -574,8 +603,7 @@ def main():
     if args.child is None:
         cpus = sorted(os.sched_getaffinity(0))[:2]
         os.sched_setaffinity(0, cpus)
-        run(args)
-        return
+        return run(args)
     groups = json.loads(args.groups.read_text())
     if args.child == "build":
         result = prepare_database(args, groups)
@@ -588,7 +616,8 @@ def main():
             args.cell = args.child
             result = run_cell(args, groups, reference)
     print(json.dumps(result))
+    return int(bool(result.get("failures")))
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
