@@ -1,0 +1,928 @@
+{
+  "archive_sha256": "72e1b17329119ed798563ac9b52e1e8e176f5c459f8a9d4a7b9c902858065d6b",
+  "cases": [
+    {
+      "case": "film-sleeves-1",
+      "condition": "short",
+      "config": {
+        "capacity": 8,
+        "deadline": 4,
+        "drain": 6,
+        "items": 3,
+        "occupied": 5
+      },
+      "decisions": {
+        "original": {
+          "action": "paced",
+          "cited_sources": [
+            "prior-a",
+            "prior-b"
+          ],
+          "matched": true
+        },
+        "revised": {
+          "action": "direct",
+          "cited_sources": [],
+          "matched": false
+        }
+      },
+      "equal_chosen_outcomes": false,
+      "headroom": 3,
+      "measured": {
+        "direct": {
+          "deadline_met": true,
+          "dropped": 0,
+          "elapsed": 2,
+          "ticks": [
+            {
+              "accepted": 3,
+              "drained": 6,
+              "offered": 3,
+              "queued": 2
+            },
+            {
+              "accepted": 0,
+              "drained": 2,
+              "offered": 0,
+              "queued": 0
+            }
+          ]
+        },
+        "paced": {
+          "deadline_met": true,
+          "dropped": 0,
+          "elapsed": 3,
+          "ticks": [
+            {
+              "accepted": 1,
+              "drained": 6,
+              "offered": 1,
+              "queued": 0
+            },
+            {
+              "accepted": 1,
+              "drained": 1,
+              "offered": 1,
+              "queued": 0
+            },
+            {
+              "accepted": 1,
+              "drained": 1,
+              "offered": 1,
+              "queued": 0
+            }
+          ]
+        }
+      },
+      "offer": 3,
+      "scores": {
+        "original": {
+          "delay": 1,
+          "dropped": 0,
+          "elapsed": 3,
+          "missed": 0
+        },
+        "revised": {
+          "delay": 0,
+          "dropped": 0,
+          "elapsed": 2,
+          "missed": 0
+        }
+      },
+      "winners": [
+        "direct"
+      ]
+    },
+    {
+      "case": "film-sleeves-2",
+      "condition": "short",
+      "config": {
+        "capacity": 6,
+        "deadline": 3,
+        "drain": 5,
+        "items": 2,
+        "occupied": 3
+      },
+      "decisions": {
+        "original": {
+          "action": "paced",
+          "cited_sources": [
+            "prior-a",
+            "prior-b"
+          ],
+          "matched": true
+        },
+        "revised": {
+          "action": "direct",
+          "cited_sources": [],
+          "matched": false
+        }
+      },
+      "equal_chosen_outcomes": false,
+      "headroom": 3,
+      "measured": {
+        "direct": {
+          "deadline_met": true,
+          "dropped": 0,
+          "elapsed": 1,
+          "ticks": [
+            {
+              "accepted": 2,
+              "drained": 5,
+              "offered": 2,
+              "queued": 0
+            }
+          ]
+        },
+        "paced": {
+          "deadline_met": true,
+          "dropped": 0,
+          "elapsed": 2,
+          "ticks": [
+            {
+              "accepted": 1,
+              "drained": 4,
+              "offered": 1,
+              "queued": 0
+            },
+            {
+              "accepted": 1,
+              "drained": 1,
+              "offered": 1,
+              "queued": 0
+            }
+          ]
+        }
+      },
+      "offer": 2,
+      "scores": {
+        "original": {
+          "delay": 1,
+          "dropped": 0,
+          "elapsed": 2,
+          "missed": 0
+        },
+        "revised": {
+          "delay": 0,
+          "dropped": 0,
+          "elapsed": 1,
+          "missed": 0
+        }
+      },
+      "winners": [
+        "direct"
+      ]
+    },
+    {
+      "case": "film-sleeves-3",
+      "condition": "short",
+      "config": {
+        "capacity": 7,
+        "deadline": 3,
+        "drain": 4,
+        "items": 2,
+        "occupied": 5
+      },
+      "decisions": {
+        "original": {
+          "action": "paced",
+          "cited_sources": [
+            "prior-a",
+            "prior-b"
+          ],
+          "matched": true
+        },
+        "revised": {
+          "action": "direct",
+          "cited_sources": [],
+          "matched": false
+        }
+      },
+      "equal_chosen_outcomes": true,
+      "headroom": 2,
+      "measured": {
+        "direct": {
+          "deadline_met": true,
+          "dropped": 0,
+          "elapsed": 2,
+          "ticks": [
+            {
+              "accepted": 2,
+              "drained": 4,
+              "offered": 2,
+              "queued": 3
+            },
+            {
+              "accepted": 0,
+              "drained": 3,
+              "offered": 0,
+              "queued": 0
+            }
+          ]
+        },
+        "paced": {
+          "deadline_met": true,
+          "dropped": 0,
+          "elapsed": 2,
+          "ticks": [
+            {
+              "accepted": 1,
+              "drained": 4,
+              "offered": 1,
+              "queued": 2
+            },
+            {
+              "accepted": 1,
+              "drained": 3,
+              "offered": 1,
+              "queued": 0
+            }
+          ]
+        }
+      },
+      "offer": 2,
+      "scores": {
+        "original": {
+          "delay": 0,
+          "dropped": 0,
+          "elapsed": 2,
+          "missed": 0
+        },
+        "revised": {
+          "delay": 0,
+          "dropped": 0,
+          "elapsed": 2,
+          "missed": 0
+        }
+      },
+      "winners": [
+        "direct",
+        "paced"
+      ]
+    },
+    {
+      "case": "coil-transfer-1",
+      "condition": "overload",
+      "config": {
+        "capacity": 8,
+        "deadline": 10,
+        "drain": 3,
+        "items": 9,
+        "occupied": 5
+      },
+      "decisions": {
+        "original": {
+          "action": "paced",
+          "cited_sources": [
+            "prior-a",
+            "prior-b"
+          ],
+          "matched": true
+        },
+        "revised": {
+          "action": "paced",
+          "cited_sources": [
+            "prior-a",
+            "prior-b",
+            "label-printing-5"
+          ],
+          "matched": true
+        }
+      },
+      "equal_chosen_outcomes": true,
+      "headroom": 3,
+      "measured": {
+        "direct": {
+          "deadline_met": true,
+          "dropped": 2,
+          "elapsed": 4,
+          "ticks": [
+            {
+              "accepted": 3,
+              "drained": 3,
+              "offered": 4,
+              "queued": 5
+            },
+            {
+              "accepted": 3,
+              "drained": 3,
+              "offered": 4,
+              "queued": 5
+            },
+            {
+              "accepted": 1,
+              "drained": 3,
+              "offered": 1,
+              "queued": 3
+            },
+            {
+              "accepted": 0,
+              "drained": 3,
+              "offered": 0,
+              "queued": 0
+            }
+          ]
+        },
+        "paced": {
+          "deadline_met": true,
+          "dropped": 0,
+          "elapsed": 9,
+          "ticks": [
+            {
+              "accepted": 1,
+              "drained": 3,
+              "offered": 1,
+              "queued": 3
+            },
+            {
+              "accepted": 1,
+              "drained": 3,
+              "offered": 1,
+              "queued": 1
+            },
+            {
+              "accepted": 1,
+              "drained": 2,
+              "offered": 1,
+              "queued": 0
+            },
+            {
+              "accepted": 1,
+              "drained": 1,
+              "offered": 1,
+              "queued": 0
+            },
+            {
+              "accepted": 1,
+              "drained": 1,
+              "offered": 1,
+              "queued": 0
+            },
+            {
+              "accepted": 1,
+              "drained": 1,
+              "offered": 1,
+              "queued": 0
+            },
+            {
+              "accepted": 1,
+              "drained": 1,
+              "offered": 1,
+              "queued": 0
+            },
+            {
+              "accepted": 1,
+              "drained": 1,
+              "offered": 1,
+              "queued": 0
+            },
+            {
+              "accepted": 1,
+              "drained": 1,
+              "offered": 1,
+              "queued": 0
+            }
+          ]
+        }
+      },
+      "offer": 4,
+      "scores": {
+        "original": {
+          "delay": 0,
+          "dropped": 0,
+          "elapsed": 9,
+          "missed": 0
+        },
+        "revised": {
+          "delay": 0,
+          "dropped": 0,
+          "elapsed": 9,
+          "missed": 0
+        }
+      },
+      "winners": [
+        "paced"
+      ]
+    },
+    {
+      "case": "coil-transfer-2",
+      "condition": "overload",
+      "config": {
+        "capacity": 6,
+        "deadline": 13,
+        "drain": 2,
+        "items": 12,
+        "occupied": 4
+      },
+      "decisions": {
+        "original": {
+          "action": "paced",
+          "cited_sources": [
+            "prior-a",
+            "prior-b"
+          ],
+          "matched": true
+        },
+        "revised": {
+          "action": "paced",
+          "cited_sources": [
+            "prior-a",
+            "prior-b",
+            "label-printing-5"
+          ],
+          "matched": true
+        }
+      },
+      "equal_chosen_outcomes": true,
+      "headroom": 2,
+      "measured": {
+        "direct": {
+          "deadline_met": true,
+          "dropped": 6,
+          "elapsed": 5,
+          "ticks": [
+            {
+              "accepted": 2,
+              "drained": 2,
+              "offered": 4,
+              "queued": 4
+            },
+            {
+              "accepted": 2,
+              "drained": 2,
+              "offered": 4,
+              "queued": 4
+            },
+            {
+              "accepted": 2,
+              "drained": 2,
+              "offered": 4,
+              "queued": 4
+            },
+            {
+              "accepted": 0,
+              "drained": 2,
+              "offered": 0,
+              "queued": 2
+            },
+            {
+              "accepted": 0,
+              "drained": 2,
+              "offered": 0,
+              "queued": 0
+            }
+          ]
+        },
+        "paced": {
+          "deadline_met": true,
+          "dropped": 0,
+          "elapsed": 12,
+          "ticks": [
+            {
+              "accepted": 1,
+              "drained": 2,
+              "offered": 1,
+              "queued": 3
+            },
+            {
+              "accepted": 1,
+              "drained": 2,
+              "offered": 1,
+              "queued": 2
+            },
+            {
+              "accepted": 1,
+              "drained": 2,
+              "offered": 1,
+              "queued": 1
+            },
+            {
+              "accepted": 1,
+              "drained": 2,
+              "offered": 1,
+              "queued": 0
+            },
+            {
+              "accepted": 1,
+              "drained": 1,
+              "offered": 1,
+              "queued": 0
+            },
+            {
+              "accepted": 1,
+              "drained": 1,
+              "offered": 1,
+              "queued": 0
+            },
+            {
+              "accepted": 1,
+              "drained": 1,
+              "offered": 1,
+              "queued": 0
+            },
+            {
+              "accepted": 1,
+              "drained": 1,
+              "offered": 1,
+              "queued": 0
+            },
+            {
+              "accepted": 1,
+              "drained": 1,
+              "offered": 1,
+              "queued": 0
+            },
+            {
+              "accepted": 1,
+              "drained": 1,
+              "offered": 1,
+              "queued": 0
+            },
+            {
+              "accepted": 1,
+              "drained": 1,
+              "offered": 1,
+              "queued": 0
+            },
+            {
+              "accepted": 1,
+              "drained": 1,
+              "offered": 1,
+              "queued": 0
+            }
+          ]
+        }
+      },
+      "offer": 4,
+      "scores": {
+        "original": {
+          "delay": 0,
+          "dropped": 0,
+          "elapsed": 12,
+          "missed": 0
+        },
+        "revised": {
+          "delay": 0,
+          "dropped": 0,
+          "elapsed": 12,
+          "missed": 0
+        }
+      },
+      "winners": [
+        "paced"
+      ]
+    },
+    {
+      "case": "coil-transfer-3",
+      "condition": "overload",
+      "config": {
+        "capacity": 7,
+        "deadline": 4,
+        "drain": 4,
+        "items": 3,
+        "occupied": 5
+      },
+      "decisions": {
+        "original": {
+          "action": "paced",
+          "cited_sources": [
+            "prior-a",
+            "prior-b"
+          ],
+          "matched": true
+        },
+        "revised": {
+          "action": "paced",
+          "cited_sources": [
+            "prior-a",
+            "prior-b",
+            "label-printing-5"
+          ],
+          "matched": true
+        }
+      },
+      "equal_chosen_outcomes": true,
+      "headroom": 2,
+      "measured": {
+        "direct": {
+          "deadline_met": true,
+          "dropped": 1,
+          "elapsed": 2,
+          "ticks": [
+            {
+              "accepted": 2,
+              "drained": 4,
+              "offered": 3,
+              "queued": 3
+            },
+            {
+              "accepted": 0,
+              "drained": 3,
+              "offered": 0,
+              "queued": 0
+            }
+          ]
+        },
+        "paced": {
+          "deadline_met": true,
+          "dropped": 0,
+          "elapsed": 3,
+          "ticks": [
+            {
+              "accepted": 1,
+              "drained": 4,
+              "offered": 1,
+              "queued": 2
+            },
+            {
+              "accepted": 1,
+              "drained": 3,
+              "offered": 1,
+              "queued": 0
+            },
+            {
+              "accepted": 1,
+              "drained": 1,
+              "offered": 1,
+              "queued": 0
+            }
+          ]
+        }
+      },
+      "offer": 3,
+      "scores": {
+        "original": {
+          "delay": 0,
+          "dropped": 0,
+          "elapsed": 3,
+          "missed": 0
+        },
+        "revised": {
+          "delay": 0,
+          "dropped": 0,
+          "elapsed": 3,
+          "missed": 0
+        }
+      },
+      "winners": [
+        "paced"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "case": "label-printing-5",
+      "digest": "sha256:3960b6f9d2261f876eef2306069e5157ca14fd2cb149b9ad63388bdc88ee81e7",
+      "measured": {
+        "direct": {
+          "deadline_met": true,
+          "dropped": 0,
+          "elapsed": 2,
+          "ticks": [
+            {
+              "accepted": 3,
+              "drained": 5,
+              "offered": 3,
+              "queued": 1
+            },
+            {
+              "accepted": 0,
+              "drained": 1,
+              "offered": 0,
+              "queued": 0
+            }
+          ]
+        },
+        "paced": {
+          "deadline_met": true,
+          "dropped": 0,
+          "elapsed": 3,
+          "ticks": [
+            {
+              "accepted": 1,
+              "drained": 4,
+              "offered": 1,
+              "queued": 0
+            },
+            {
+              "accepted": 1,
+              "drained": 1,
+              "offered": 1,
+              "queued": 0
+            },
+            {
+              "accepted": 1,
+              "drained": 1,
+              "offered": 1,
+              "queued": 0
+            }
+          ]
+        }
+      },
+      "original_decision": {
+        "action": "paced",
+        "cited_sources": [
+          "prior-a",
+          "prior-b"
+        ],
+        "matched": true
+      },
+      "source": "docs/audit/lesson-transfer-replay.json#rows[id=label-printing-5]",
+      "stage": "counterexample"
+    },
+    {
+      "eligible": false,
+      "evidence": [
+        "prior-a",
+        "prior-b",
+        "label-printing-5"
+      ],
+      "id": "reviewed-queue-pacing-v2",
+      "proposer": "offline-rule-developer",
+      "rule": {
+        "action": "paced",
+        "authorship": "developer-authored",
+        "conditions": [
+          [
+            "headroom",
+            "lt",
+            4
+          ],
+          [
+            "deadline_slack",
+            "ge",
+            0
+          ],
+          [
+            "drain",
+            "ge",
+            1
+          ],
+          [
+            "offer_excess",
+            "ge",
+            1
+          ]
+        ],
+        "parent": "reviewed-queue-pacing"
+      },
+      "stage": "proposal",
+      "state": "proposed"
+    },
+    {
+      "history": [
+        {
+          "actor": "revision-fixture-reviewer",
+          "rationale": "Apply scoped fixture approval policy.",
+          "state": "validated",
+          "version": 1
+        },
+        {
+          "actor": "revision-fixture-reviewer",
+          "rationale": "Apply scoped fixture approval policy.",
+          "state": "approved",
+          "version": 2
+        }
+      ],
+      "id": "reviewed-queue-pacing-v2",
+      "method": "scripted native fixture review",
+      "stage": "review"
+    },
+    {
+      "candidate": "reviewed-queue-pacing-v2",
+      "case": "film-sleeves-1",
+      "config": {
+        "capacity": 8,
+        "deadline": 4,
+        "drain": 6,
+        "items": 3,
+        "occupied": 5
+      },
+      "decisions": {
+        "original": {
+          "action": "paced",
+          "cited_sources": [
+            "prior-a",
+            "prior-b"
+          ],
+          "matched": true
+        },
+        "revised": {
+          "action": "direct",
+          "cited_sources": [],
+          "matched": false
+        }
+      },
+      "headroom": 3,
+      "offer": 3,
+      "stage": "next decision"
+    },
+    {
+      "case": "film-sleeves-1",
+      "measured": {
+        "direct": {
+          "deadline_met": true,
+          "dropped": 0,
+          "elapsed": 2,
+          "ticks": [
+            {
+              "accepted": 3,
+              "drained": 6,
+              "offered": 3,
+              "queued": 2
+            },
+            {
+              "accepted": 0,
+              "drained": 2,
+              "offered": 0,
+              "queued": 0
+            }
+          ]
+        },
+        "paced": {
+          "deadline_met": true,
+          "dropped": 0,
+          "elapsed": 3,
+          "ticks": [
+            {
+              "accepted": 1,
+              "drained": 6,
+              "offered": 1,
+              "queued": 0
+            },
+            {
+              "accepted": 1,
+              "drained": 1,
+              "offered": 1,
+              "queued": 0
+            },
+            {
+              "accepted": 1,
+              "drained": 1,
+              "offered": 1,
+              "queued": 0
+            }
+          ]
+        }
+      },
+      "scores": {
+        "original": {
+          "delay": 1,
+          "dropped": 0,
+          "elapsed": 3,
+          "missed": 0
+        },
+        "revised": {
+          "delay": 0,
+          "dropped": 0,
+          "elapsed": 2,
+          "missed": 0
+        }
+      },
+      "stage": "measured outcome",
+      "winners": [
+        "direct"
+      ]
+    }
+  ],
+  "gates": {
+    "less_short_delay": true,
+    "no_new_drops": true,
+    "no_new_misses": true,
+    "overload_protected": true
+  },
+  "protocol_sha256": "bc9e5db5655ed8736c1ab00fead198cd2682ff47122dbd85d782c4e98458941b",
+  "regressions": [],
+  "run": "Offline deterministic-agent run",
+  "success": true,
+  "totals": {
+    "original": {
+      "overload": {
+        "delay": 0,
+        "dropped": 0,
+        "elapsed": 24,
+        "missed": 0
+      },
+      "short": {
+        "delay": 2,
+        "dropped": 0,
+        "elapsed": 7,
+        "missed": 0
+      }
+    },
+    "revised": {
+      "overload": {
+        "delay": 0,
+        "dropped": 0,
+        "elapsed": 24,
+        "missed": 0
+      },
+      "short": {
+        "delay": 0,
+        "dropped": 0,
+        "elapsed": 5,
+        "missed": 0
+      }
+    }
+  }
+}
