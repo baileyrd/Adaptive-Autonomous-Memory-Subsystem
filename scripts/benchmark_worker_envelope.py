@@ -94,7 +94,7 @@ def worker(route, model, fd):
                 dict(
                     vector=vector,
                     cpu_ns=process_time_ns(),
-                    peak_kib=exec_peak_kib(),
+                    peak_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
                 ),
             )
 
