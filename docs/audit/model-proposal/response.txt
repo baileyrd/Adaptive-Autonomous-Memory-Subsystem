@@ -1,0 +1,6 @@
+{
+  "decision": "propose",
+  "citations": ["prior-a", "prior-b"],
+  "reason": "The original rule works well for the first two observations, but the third observation shows that pacing can still lead to fewer ticks even when the buffer is not fully drained. This suggests that the pacing rule should be adjusted to ensure that the buffer is not fully drained before dispatching items, as this can lead to unnecessary delays.",
+  "condition": "drain < items"
+}
