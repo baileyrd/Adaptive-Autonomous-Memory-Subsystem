@@ -1,0 +1,184 @@
+{
+  "artifact_sha256": {
+    "agent_sha256": "c7a7304d8948205c011fce1bdbe3334d04df8d8a695bee7c7fb70c56aaa1e2d5",
+    "harness_sha256": "5a7dae0b67c086b59aa9ba10976f365a9a09aad56b45bf439f540696d9f3f0fe"
+  },
+  "contrasts": {
+    "moved-food": {
+      "recall_vs_disabled": {
+        "estimate": -0.14365116142232476,
+        "interval90": [
+          -0.3364691249492993,
+          0.10519850832457335
+        ],
+        "pairs": [
+          {
+            "base_meals": [
+              7,
+              7
+            ],
+            "log_difference": 0.0,
+            "meal_difference": 0,
+            "seed": 101,
+            "test_meals": [
+              8,
+              8
+            ]
+          },
+          {
+            "base_meals": [
+              10,
+              10
+            ],
+            "log_difference": -0.3101549283038396,
+            "meal_difference": -4,
+            "seed": 102,
+            "test_meals": [
+              10,
+              14
+            ]
+          }
+        ]
+      },
+      "revision_vs_recall": {
+        "estimate": 0.1677484162422845,
+        "interval90": [
+          -0.09518517038540807,
+          0.5070888749880547
+        ],
+        "pairs": [
+          {
+            "base_meals": [
+              8,
+              8
+            ],
+            "log_difference": 0.0,
+            "meal_difference": 0,
+            "seed": 101,
+            "test_meals": [
+              7,
+              7
+            ]
+          },
+          {
+            "base_meals": [
+              10,
+              14
+            ],
+            "log_difference": 0.3101549283038396,
+            "meal_difference": 4,
+            "seed": 102,
+            "test_meals": [
+              10,
+              10
+            ]
+          }
+        ]
+      }
+    },
+    "return": {
+      "recall_vs_disabled": {
+        "estimate": 0.11143786045242263,
+        "interval90": [
+          -0.06587702329013173,
+          0.3224105909459201
+        ],
+        "pairs": [
+          {
+            "base_meals": [
+              11,
+              11
+            ],
+            "log_difference": 0.0,
+            "meal_difference": 0,
+            "seed": 101,
+            "test_meals": [
+              8,
+              8
+            ]
+          },
+          {
+            "base_meals": [
+              19,
+              19
+            ],
+            "log_difference": 0.21130909366720696,
+            "meal_difference": 4,
+            "seed": 102,
+            "test_meals": [
+              20,
+              16
+            ]
+          }
+        ]
+      },
+      "revision_vs_recall": {
+        "estimate": -0.10026458915756267,
+        "interval90": [
+          -0.24380520933010666,
+          0.07052285933717338
+        ],
+        "pairs": [
+          {
+            "base_meals": [
+              8,
+              8
+            ],
+            "log_difference": 0.0,
+            "meal_difference": 0,
+            "seed": 101,
+            "test_meals": [
+              11,
+              11
+            ]
+          },
+          {
+            "base_meals": [
+              20,
+              16
+            ],
+            "log_difference": -0.21130909366720696,
+            "meal_difference": -4,
+            "seed": 102,
+            "test_meals": [
+              19,
+              19
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "errors": [],
+  "evaluation": "diagnostic",
+  "last_outcomes_reconstructed": 53,
+  "matched_control_trajectories": {
+    "moved-food": [
+      {
+        "experienced_sha256": "362a292cfd518ae6860bf3e4e4cac3ce52b1ec5c08ffb26f0dd1f4f3a0f897eb",
+        "fresh_sha256": "89095859ac3a1e5c046d3f22e6a524f5fbc12a653004f20a5fa5f509adb5f54f",
+        "seed": 101
+      },
+      {
+        "experienced_sha256": "b58406554cb4d0b7ecefc967db699b8c819fe697ec4aaa252dbcce29dd2ce1e5",
+        "fresh_sha256": "1808bd2e6583fafdaaf899f881cb7ed0256d66bb22db8390cc0a1c8520bc42b6",
+        "seed": 102
+      }
+    ],
+    "return": [
+      {
+        "experienced_sha256": "f802b10eafcd2964255a3f982a37d485273e108ec6c62829a1da23d6376f6e12",
+        "fresh_sha256": "4c1852e6db7dda6e4db169e3feea920fe484ff7d7877c6c17271ec07f31be1da",
+        "seed": 101
+      },
+      {
+        "experienced_sha256": "545bd277be5425d352d29ec49e9d4c12579ac31794a3c5d473d1f47a5a6a5ea8",
+        "fresh_sha256": "8fa629d323074a35c2141858637cfe3073b9fb42891f4712f2face51f8c9f7d2",
+        "seed": 102
+      }
+    ]
+  },
+  "split": "smoke",
+  "status": "complete",
+  "verdict": null
+}
