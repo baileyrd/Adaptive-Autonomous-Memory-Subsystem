@@ -1,0 +1,306 @@
+[
+  {
+    "direction": "positive",
+    "first_changed_decision": {
+      "decision": {
+        "action": "East",
+        "fallback": "South",
+        "recalled": "ev-step-000002",
+        "sense": {
+          "energy": 28,
+          "offset": {
+            "x": -2,
+            "y": -1
+          },
+          "view": [
+            "Empty",
+            "Empty",
+            "Empty",
+            "Empty",
+            "Empty",
+            "Empty",
+            "Empty",
+            "Empty",
+            "Empty"
+          ]
+        }
+      },
+      "meal_in_next_8_actions": true,
+      "observed_outcome": {
+        "energy": 26,
+        "event": "Moved",
+        "slept": false
+      },
+      "source": {
+        "action": "Eat",
+        "felt": {
+          "energy": 72,
+          "event": "Ate",
+          "slept": false
+        },
+        "sense": {
+          "energy": 48,
+          "offset": {
+            "x": -1,
+            "y": 0
+          },
+          "view": [
+            "Empty",
+            "Empty",
+            "Empty",
+            "Empty",
+            "Food",
+            "Empty",
+            "Empty",
+            "Empty",
+            "Empty"
+          ]
+        }
+      },
+      "source_id": "ev-step-000002",
+      "step_in_life": 515
+    },
+    "pair": {
+      "base_meals": [
+        9,
+        9
+      ],
+      "log_difference": 0.11778303565638346,
+      "meal_difference": 2,
+      "seed": 10004,
+      "test_meals": [
+        17,
+        15
+      ]
+    },
+    "scenario": "return"
+  },
+  {
+    "direction": "negative",
+    "first_changed_decision": {
+      "decision": {
+        "action": "East",
+        "fallback": "South",
+        "recalled": "ev-step-000005",
+        "sense": {
+          "energy": 48,
+          "offset": {
+            "x": 0,
+            "y": -1
+          },
+          "view": [
+            "Wall",
+            "Empty",
+            "Empty",
+            "Hazard",
+            "Empty",
+            "Empty",
+            "Empty",
+            "Empty",
+            "Empty"
+          ]
+        }
+      },
+      "meal_in_next_8_actions": true,
+      "observed_outcome": {
+        "energy": 46,
+        "event": "Moved",
+        "slept": false
+      },
+      "source": {
+        "action": "Eat",
+        "felt": {
+          "energy": 66,
+          "event": "Ate",
+          "slept": false
+        },
+        "sense": {
+          "energy": 42,
+          "offset": {
+            "x": 1,
+            "y": 1
+          },
+          "view": [
+            "Empty",
+            "Empty",
+            "Empty",
+            "Empty",
+            "Food",
+            "Wall",
+            "Empty",
+            "Empty",
+            "Wall"
+          ]
+        }
+      },
+      "source_id": "ev-step-000005",
+      "step_in_life": 513
+    },
+    "pair": {
+      "base_meals": [
+        14,
+        14
+      ],
+      "log_difference": -0.2876820724517809,
+      "meal_difference": -4,
+      "seed": 10002,
+      "test_meals": [
+        11,
+        15
+      ]
+    },
+    "scenario": "return"
+  },
+  {
+    "direction": "positive",
+    "first_changed_decision": {
+      "decision": {
+        "action": "East",
+        "fallback": "South",
+        "recalled": "ev-step-000007",
+        "sense": {
+          "energy": 20,
+          "offset": {
+            "x": -1,
+            "y": 4
+          },
+          "view": [
+            "Wall",
+            "Empty",
+            "Food",
+            "Wall",
+            "Empty",
+            "Empty",
+            "Wall",
+            "Empty",
+            "Empty"
+          ]
+        }
+      },
+      "meal_in_next_8_actions": true,
+      "observed_outcome": {
+        "energy": 18,
+        "event": "Moved",
+        "slept": false
+      },
+      "source": {
+        "action": "Eat",
+        "felt": {
+          "energy": 62,
+          "event": "Ate",
+          "slept": false
+        },
+        "sense": {
+          "energy": 38,
+          "offset": {
+            "x": 0,
+            "y": 4
+          },
+          "view": [
+            "Empty",
+            "Empty",
+            "Empty",
+            "Empty",
+            "Food",
+            "Empty",
+            "Empty",
+            "Empty",
+            "Empty"
+          ]
+        }
+      },
+      "source_id": "ev-step-000007",
+      "step_in_life": 257
+    },
+    "pair": {
+      "base_meals": [
+        12,
+        12
+      ],
+      "log_difference": 0.7537718023763802,
+      "meal_difference": 9,
+      "seed": 10007,
+      "test_meals": [
+        16,
+        7
+      ]
+    },
+    "scenario": "moved-food"
+  },
+  {
+    "direction": "negative",
+    "first_changed_decision": {
+      "decision": {
+        "action": "North",
+        "fallback": "South",
+        "recalled": "ev-step-000010",
+        "sense": {
+          "energy": 52,
+          "offset": {
+            "x": 4,
+            "y": 3
+          },
+          "view": [
+            "Empty",
+            "Empty",
+            "Empty",
+            "Empty",
+            "Empty",
+            "Empty",
+            "Empty",
+            "Empty",
+            "Wall"
+          ]
+        }
+      },
+      "meal_in_next_8_actions": false,
+      "observed_outcome": {
+        "energy": 50,
+        "event": "Moved",
+        "slept": false
+      },
+      "source": {
+        "action": "Eat",
+        "felt": {
+          "energy": 56,
+          "event": "Ate",
+          "slept": false
+        },
+        "sense": {
+          "energy": 32,
+          "offset": {
+            "x": 3,
+            "y": 2
+          },
+          "view": [
+            "Empty",
+            "Empty",
+            "Empty",
+            "Empty",
+            "Food",
+            "Empty",
+            "Wall",
+            "Empty",
+            "Empty"
+          ]
+        }
+      },
+      "source_id": "ev-step-000010",
+      "step_in_life": 258
+    },
+    "pair": {
+      "base_meals": [
+        1,
+        1
+      ],
+      "log_difference": -0.6931471805599453,
+      "meal_difference": -1,
+      "seed": 10001,
+      "test_meals": [
+        0,
+        1
+      ]
+    },
+    "scenario": "moved-food"
+  }
+]

@@ -35,7 +35,7 @@ def life(directory, seed, phases, scenario, arm, role, curves, phase_rows, examp
     start = len(decisions) - STEPS
     if len(decisions) != len(phases) * STEPS:
         raise ValueError("Unexpected action count")
-    notes = Counter()
+    notes = Counter(repeated_errors=0)
     seen_errors = set()
     meals = []
     pending_examples = []

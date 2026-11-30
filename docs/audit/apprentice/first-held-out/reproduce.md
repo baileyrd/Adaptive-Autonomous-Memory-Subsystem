@@ -7,7 +7,9 @@ Use the research PR revision for the observer analysis and figures. The experime
 3. Compare the archived executable digest with the freeze. Run the existing evaluator with the held-out split against the two complete captures. It prints the registered result and returns a nonzero status if integrity checks fail.
 4. For a complete gate report, run the observer analyses below. Use the archived data for re-analysis of this experiment. New model development and tuning should use separate seeds.
 
-Run from the AAMS repository root; replace ARCHIVE with the extracted data path. The plotting environment uses NumPy and Matplotlib separately from the controller.
+The [archived evidence and checksums](https://github.com/baileyrd/Adaptive-Autonomous-Memory-Subsystem/tree/9dadc632a84575faf548e5cc64c4cc082c30b37f) include the executable and all 18 compressed bundles and manifests.
+
+Run from the AAMS repository root and replace ARCHIVE with the extracted data path. The plotting environment uses NumPy and Matplotlib separately from the controller.
 
 ```sh
 out=docs/audit/apprentice/first-held-out
@@ -16,6 +18,8 @@ python scripts/evaluate_apprentice.py held-out ARCHIVE/primary ARCHIVE/replay AR
 diff -u "$out/evaluator.json" /tmp/aams-formal-review/evaluator.json
 python "$out/analyze.py" ARCHIVE/primary ARCHIVE/replay /tmp/aams-formal-review/evaluator.json /tmp/aams-formal-review
 python "$out/figures.py" /tmp/aams-formal-review
+python "$out/verify_terminal.py" ARCHIVE/primary ARCHIVE/replay > /tmp/aams-formal-review/physics-check.json
+diff -u "$out/physics-check.json" /tmp/aams-formal-review/physics-check.json
 ```
 
 Original collection used the following two commands, launched concurrently with distinct new bundle parents. This records the procedure for audit; the original seed block is spent. Each command delegates to the accepted collector with its unchanged arm order, action budget and controller seed. Trial records and failures are written incrementally; no partial trial was replaced by a later one.

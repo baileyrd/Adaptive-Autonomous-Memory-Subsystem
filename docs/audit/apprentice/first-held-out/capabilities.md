@@ -24,6 +24,16 @@ The architectural objective is useful behavior from accumulated experience. The 
 | Persistence across restart | Evidence bundles preserve individual SQLite stores and independent-life launch receipts. No same-life crash/resume intervention. | Compare interrupted and uninterrupted decisions with the same checkpoint. |
 | Neural adaptation | Controller and representation are frozen. No weight update or learned policy comparison. | Compare a pinned learned route with the fixed policy on fresh families and seeds. |
 
+## What these measurements establish
+
+| Architectural question | Held-out observation | Inference |
+|---|---|---|
+| Can writing alone change behavior? | Full disabled and record-only trajectories matched across both scenarios. | The observed recall effects require something beyond writing to the store. |
+| Can experience guide an action? | On return to A, 17,726 selections of training episodes changed 11,642 fallback actions. The primary gain was +8.3% with a 90% interval from +1.1% to +16.1%. | The controller uses prior experience. Its ability to deliver the registered minimum gain remains inconclusive. |
+| Can old meal memories hurt? | After relocation, recall reduced the paired meal ratio by 20.3%. Of 12,510 visible selected targets, 12,464 had no food at decision time. | Negative transfer is measurable at policy level. Current target occupancy is a plausible explanation for individual errors. |
+| Does revision mitigate the loss? | Revision improved the moved-food ratio by 25.5% versus recall. It vetoed 75,485 candidates and made zero memory-directed selections in experienced evaluation windows. | Suppressing pursuit restored fallback performance. These observations provide no positive evidence of learning the new locations. |
+| Does B interfere with return to A? | B supplied 4,734 of recall’s 17,726 selections on return. Both improvements and regressions occurred across worlds. | Cross-context retrieval is directly visible. Its causal contribution needs a matched interference control. |
+
 ## Architectural gaps and order of experiments
 
 1. **Disentangle history from environmental change.** Add a no-relocation twin and an identical-history decision probe. Manipulate only the relocation or memory decision under study. This separates stale knowledge from exploration differences and regrowth.

@@ -1,0 +1,16 @@
+{
+  "primary": {
+    "delivered_checks": 1431381,
+    "distinct_original_stores": 3200,
+    "recounted_phases": 5600,
+    "terminal_absent": 2219,
+    "terminal_delivered": 981
+  },
+  "replay": {
+    "delivered_checks": 1431427,
+    "distinct_original_stores": 3200,
+    "recounted_phases": 5600,
+    "terminal_absent": 2173,
+    "terminal_delivered": 1027
+  }
+}

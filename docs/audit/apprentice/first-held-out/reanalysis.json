@@ -1,0 +1,31 @@
+{
+  "method": "Exact byte comparison after extracting both archived bundles and repeating the evaluator, observer analysis and plotting.",
+  "files_matched": [
+    "cases.json",
+    "decision-metrics.csv",
+    "decision-outcomes.png",
+    "evaluator.json",
+    "meal-curves.csv",
+    "meal-distributions.png",
+    "meal-trajectories.png",
+    "paired-effects.png",
+    "phase-metrics.csv",
+    "raw/primary-moved-food-disabled.jsonl",
+    "raw/primary-moved-food-recall.jsonl",
+    "raw/primary-moved-food-record.jsonl",
+    "raw/primary-moved-food-revision.jsonl",
+    "raw/primary-return-disabled.jsonl",
+    "raw/primary-return-recall.jsonl",
+    "raw/primary-return-record.jsonl",
+    "raw/primary-return-revision.jsonl",
+    "raw/replay-moved-food-disabled.jsonl",
+    "raw/replay-moved-food-recall.jsonl",
+    "raw/replay-moved-food-record.jsonl",
+    "raw/replay-moved-food-revision.jsonl",
+    "raw/replay-return-disabled.jsonl",
+    "raw/replay-return-recall.jsonl",
+    "raw/replay-return-record.jsonl",
+    "raw/replay-return-revision.jsonl",
+    "summaries.csv"
+  ]
+}

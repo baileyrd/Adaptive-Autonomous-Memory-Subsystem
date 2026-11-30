@@ -1,0 +1,28 @@
+{
+  "formal-primary": {
+    "start_utc": "2026-11-30T20:02:47.544654+00:00",
+    "wall_s": 8300.253529048001,
+    "user_cpu_s": 5919.738005,
+    "system_cpu_s": 788.234302,
+    "max_child_rss_kib": 19840,
+    "exit_status": 0,
+    "bytes": 2192061627
+  },
+  "formal-replay": {
+    "start_utc": "2026-11-30T20:02:47.701369+00:00",
+    "wall_s": 8301.88083296,
+    "user_cpu_s": 5916.119074,
+    "system_cpu_s": 789.635574,
+    "max_child_rss_kib": 19840,
+    "exit_status": 0,
+    "bytes": 2191679332
+  },
+  "evaluation": {
+    "operation": "registered evaluator",
+    "wall_s": 123.79511767400254,
+    "exit_status": 0,
+    "user_cpu_s": 120.972189,
+    "system_cpu_s": 2.718150999999999,
+    "max_child_rss_highwater_kib": 25984
+  }
+}
