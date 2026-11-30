@@ -1,0 +1,131 @@
+{
+  "archives": [
+    {
+      "archive_bytes": 468,
+      "file": "primary-manifest.tar.xz",
+      "members": 1,
+      "sha256": "2336c3d8953ca00c1c0b6bf73acda8c80c0f4ad08187c7346c849ce65fd7a61a",
+      "source_bytes": 287
+    },
+    {
+      "archive_bytes": 468,
+      "file": "replay-manifest.tar.xz",
+      "members": 1,
+      "sha256": "877b2722e7d4241abac5522e1325400a6a613b0b22354e941f5a94ce880c27ae",
+      "source_bytes": 287
+    },
+    {
+      "archive_bytes": 209664,
+      "file": "primary-moved-food-disabled.tar.xz",
+      "members": 1202,
+      "sha256": "4acf55e3fcd348921c07d5f6079ced71c769744f3ce2f7b2c2757484b536e2e1",
+      "source_bytes": 108400351
+    },
+    {
+      "archive_bytes": 232660,
+      "file": "primary-return-disabled.tar.xz",
+      "members": 1202,
+      "sha256": "1036f69e93e27e13a3033e28952b4ea39eabf17f06f1089b28394431d346776a",
+      "source_bytes": 120508571
+    },
+    {
+      "archive_bytes": 16410256,
+      "file": "primary-return-recall.tar.xz",
+      "members": 1203,
+      "sha256": "886345b0c99ffe8709ea9b447384f9b550f06bb691e87032db2d7744769f1aa5",
+      "source_bytes": 362573003
+    },
+    {
+      "archive_bytes": 15801012,
+      "file": "primary-return-record.tar.xz",
+      "members": 1206,
+      "sha256": "8c0cc5b87a0c07a8562b6b67a5483ffbff7fb0b589623a20ebdbd9bee8a59041",
+      "source_bytes": 348037286
+    },
+    {
+      "archive_bytes": 17567928,
+      "file": "primary-return-revision.tar.xz",
+      "members": 1205,
+      "sha256": "4e9cb141a4f220917972927a998b223c5011cb7e5f674a3bf82cd1a393d3c791",
+      "source_bytes": 382138047
+    },
+    {
+      "archive_bytes": 209452,
+      "file": "replay-moved-food-disabled.tar.xz",
+      "members": 1202,
+      "sha256": "05570f06e46209a681f666b55b173f292242ae61d8d9161f5acbb42462a757e1",
+      "source_bytes": 108400291
+    },
+    {
+      "archive_bytes": 233096,
+      "file": "replay-return-disabled.tar.xz",
+      "members": 1202,
+      "sha256": "9ff418c6a6a7a1e4001aa211c02ac3afabb2194abdca75b2f9372548e19c69da",
+      "source_bytes": 120508397
+    },
+    {
+      "archive_bytes": 16413328,
+      "file": "replay-return-recall.tar.xz",
+      "members": 1207,
+      "sha256": "78b20471e8b719f54f0c7e95b56edc1ad6a54cfd85249eb50095f4fdbb554168",
+      "source_bytes": 362744722
+    },
+    {
+      "archive_bytes": 15798888,
+      "file": "replay-return-record.tar.xz",
+      "members": 1204,
+      "sha256": "20b591ad05e13afd25d4667540339e8226c6ac88386e5d29c3e1bbb40595ef5e",
+      "source_bytes": 347863240
+    },
+    {
+      "archive_bytes": 17570564,
+      "file": "replay-return-revision.tar.xz",
+      "members": 1204,
+      "sha256": "ffe49274d9d525df6bec3d13c8c30326936bcf75d2f5468f4592a70e16f6f12b",
+      "source_bytes": 382080597
+    },
+    {
+      "archive_bytes": 12136008,
+      "file": "primary-moved-food-record.tar.xz",
+      "members": 1214,
+      "sha256": "16bd947161f589971c3e27660c3e1d4a2c8c2a6c3b29ea77965aea150b741741",
+      "source_bytes": 279167898
+    },
+    {
+      "archive_bytes": 12135804,
+      "file": "replay-moved-food-record.tar.xz",
+      "members": 1208,
+      "sha256": "451be4d617080a418d6dae183b579e0364274f6ef9326c40bb8c6c0af0f9aa3e",
+      "source_bytes": 278917938
+    },
+    {
+      "archive_bytes": 12458184,
+      "file": "primary-moved-food-recall.tar.xz",
+      "members": 1208,
+      "sha256": "51d73e7b394cee578eb429e79ff2ecc334c52e258e1eb4e4717814091f91440a",
+      "source_bytes": 289451077
+    },
+    {
+      "archive_bytes": 12456052,
+      "file": "replay-moved-food-recall.tar.xz",
+      "members": 1204,
+      "sha256": "578b8e8178813bac2358b7978cd38ee68108cc75e4db9e68f440ef8fda49494a",
+      "source_bytes": 289253804
+    },
+    {
+      "archive_bytes": 13439928,
+      "file": "primary-moved-food-revision.tar.xz",
+      "members": 1203,
+      "sha256": "4ddae682be3c478ad480f8d9cfe810eefd556c3cfa7b69be181527e84242e0e4",
+      "source_bytes": 301785107
+    },
+    {
+      "archive_bytes": 13440608,
+      "file": "replay-moved-food-revision.tar.xz",
+      "members": 1206,
+      "sha256": "9e0f6d69322d9008f6a6edb48bfdae2978e027859d3a5a5c84cbfea47862a728",
+      "source_bytes": 301910056
+    }
+  ],
+  "harness_sha256": "5a7dae0b67c086b59aa9ba10976f365a9a09aad56b45bf439f540696d9f3f0fe"
+}
