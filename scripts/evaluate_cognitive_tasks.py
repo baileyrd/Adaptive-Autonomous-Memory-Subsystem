@@ -10,7 +10,6 @@ import json
 import os
 import platform
 import random
-import resource
 import sqlite3
 import statistics
 import subprocess
@@ -314,6 +313,8 @@ def interval(before, after, samples, seed_value):
 
 
 def worker(path, episodes, arm, recipe):
+    import resource
+
     store = SQLiteMemoryStore(path)
     before = database_digest(path)
     memory = CognitiveMemory(store)

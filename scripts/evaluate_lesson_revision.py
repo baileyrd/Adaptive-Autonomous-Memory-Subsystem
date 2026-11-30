@@ -1,6 +1,7 @@
 """Replay a developer-authored pacing revision through the offline candidate ledger."""
 
 import json
+import sys
 import tempfile
 from hashlib import sha256
 from pathlib import Path
@@ -230,4 +231,7 @@ def evaluate(path):
 
 if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as directory:
-        print(json.dumps(evaluate(Path(directory) / "memory.db"), sort_keys=True, indent=2))
+        result = evaluate(Path(directory) / "memory.db")
+        sys.stdout.buffer.write(
+            (json.dumps(result, sort_keys=True, indent=2) + "\n").encode("utf-8")
+        )
