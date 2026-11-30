@@ -10,7 +10,6 @@ import json
 import os
 import platform
 import random
-import sqlite3
 import statistics
 import subprocess
 import sys
@@ -28,6 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from cognitive_task_agent import INSTRUCTION, POLICY_VERSION, decide  # noqa: E402
 from cognitive_task_cases import RECIPE, cases, digest, oracle, world_state  # noqa: E402
 from evaluate_semantic import timestamp  # noqa: E402
+from replay_ledger import database_digest  # noqa: E402
 
 from aams.ranking import bm25_scores, tokens  # noqa: E402
 from aams.recall import CognitiveMemory, CognitiveNeed  # noqa: E402
@@ -49,11 +49,6 @@ def verify_registration(recipe_path):
     if digest(cases(recipe)) != registration["cases_sha256"]:
         raise ValueError("Preregistered case checksum mismatch")
     return recipe, registration
-
-
-def database_digest(path):
-    with sqlite3.connect(path) as db:
-        return sha256("\n".join(db.iterdump()).encode()).hexdigest()
 
 
 def prepare(path, episodes):
