@@ -19,7 +19,7 @@ The [protocol](lesson-revision-protocol.json) was committed at `77000f95b0f409ad
 
 ## Replay
 
-The [recorded trace](lesson-revision-replay.json) contains five ordered viewer events, every paired decision, both physical tick traces per input, qualifying winners, equal chosen outcomes and all measured gates. Follow `events` from the archived counterexample to the proposal, review, first fresh decision and measured outcome. On `film-sleeves-1` three free slots accommodated the three-item offer. The approved revision allowed direct dispatch and the meter recorded two ticks versus three. The standalone folded-brain HTML source is needed to integrate this sequence into its playback and stage controls.
+The [recorded trace](lesson-revision-replay.json) contains five ordered viewer events, every paired decision, both physical tick traces per input, qualifying winners, equal chosen outcomes and all measured gates. Follow `events` from the archived counterexample to the proposal, review, first fresh decision and measured outcome. On `film-sleeves-1` three free slots accommodated the three-item offer. The approved revision allowed direct dispatch and the meter recorded two ticks versus three. Open the [standalone brain viewer](AAMS-Memory-in-Motion.html#revision) and select **Lesson revision** to follow these five recorded events. Drag the cortical surface to rotate it, use Play for automatic playback, or select a stage to inspect its evidence. The HTML embeds the recorded events and runs offline.
 
 From the repository root with Python 3.11 or 3.12:
 
