@@ -58,3 +58,15 @@ python -m aams.demo
 The real-harness integration test requires APPRENTICE_BEHAVIOR. The direct process, storage isolation, disabled-control, revision, malformed-input and replay tests also run without that variable. See the [registered design](plan.md) for the held-out decision rule and [capability matrix](capabilities.md) for testable next steps.
 
 Local validation reproduced the upstream random-agent fixture for both scenarios and replayed all eight AAMS reports byte-for-byte. The disabled counterfactual test feeds each captured seed-101 sensory sequence through the real disabled adapter and checks the fallback at every completed step. Each pair of traces thus supplies same-input decision attribution even when the live trajectories of the two arms diverge. The MCP demo on both supported Python versions verified restart, observation digest, historical and current belief, provenance links and denied cross-scope access.
+
+### Reproduce the control and attribution audit
+
+With the installed AAMS interpreter active and APPRENTICE_BEHAVIOR pointing to the executable built from the pinned upstream revision, run from the repository root:
+
+```sh
+python scripts/capture_apprentice.py "$APPRENTICE_BEHAVIOR" smoke /tmp/apprentice-primary
+python scripts/capture_apprentice.py "$APPRENTICE_BEHAVIOR" smoke /tmp/apprentice-replay
+python scripts/evaluate_apprentice.py smoke /tmp/apprentice-primary /tmp/apprentice-replay "$APPRENTICE_BEHAVIOR"
+```
+
+Both destinations must be new. Use the same interpreter, adapter and harness build in both runs. Raw traces and databases are retained for audit. The [smoke gate report](control-gates-smoke.json) contains paired mechanism contrasts, per-seed meal differences, the number of terminal outcomes reconstructed, and the diagnostic disposition. Reconstruction counts may vary with process termination timing. The [registration](plan.md) defines the gate and residual calculation. The original eight JSONL reports above remain the first smoke results.
