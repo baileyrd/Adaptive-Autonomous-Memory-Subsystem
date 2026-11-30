@@ -35,7 +35,7 @@ def from_sense(choice):
     return {"energy": remaining or 50, "event": event, "slept": remaining == 0}
 
 
-def verify(bundle):
+def verify(bundle, seen_stores):
     counts = Counter()
     for launch_file in sorted(bundle.glob("*.launches")):
         launches = iter(load(launch_file))
@@ -43,6 +43,17 @@ def verify(bundle):
             phases = row["trial"]["phases"]
             for group in (phases[:-1], phases[-1:]):
                 directory = bundle / "lives" / next(launches)["life"]
+                db = directory / "memory.db"
+                stat = db.stat()
+                ident = (stat.st_dev, stat.st_ino)
+                if (
+                    db.is_symlink()
+                    or directory.resolve().parent != (bundle / "lives").resolve()
+                    or ident in seen_stores
+                ):
+                    raise ValueError(f"Aliased original store: {directory.name}")
+                seen_stores.add(ident)
+                counts["distinct_original_stores"] += 1
                 wire = load(directory / "wire.jsonl")
                 predicted = [from_sense(c) for c in wire[::2]]
                 if len(predicted) != len(group) * 256:
@@ -75,9 +86,10 @@ if __name__ == "__main__":
     parser.add_argument("primary", type=Path)
     parser.add_argument("replay", type=Path)
     args = parser.parse_args()
+    seen_stores = set()
     print(
         json.dumps(
-            {label: verify(getattr(args, label)) for label in ("primary", "replay")},
+            {label: verify(getattr(args, label), seen_stores) for label in ("primary", "replay")},
             indent=2,
             sort_keys=True,
         )
