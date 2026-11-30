@@ -1,0 +1,91 @@
+{
+  "counts": {
+    "changed_action": 84,
+    "from_b": 0,
+    "from_training": 92,
+    "repeated_error_observations": 0,
+    "selected": 92,
+    "vetoes": 0
+  },
+  "evaluation_felt_records": 255,
+  "first_changed_example": {
+    "choice": {
+      "action": "South",
+      "fallback": "East",
+      "recalled": "ev-step-000002",
+      "sense": {
+        "energy": 44,
+        "offset": {
+          "x": 0,
+          "y": -1
+        },
+        "view": [
+          "Wall",
+          "Empty",
+          "Empty",
+          "Empty",
+          "Empty",
+          "Empty",
+          "Empty",
+          "Empty",
+          "Empty"
+        ]
+      }
+    },
+    "observed": {
+      "action": "South",
+      "evidence": "ev-step-000514",
+      "felt": {
+        "energy": 42,
+        "event": "Moved",
+        "slept": false
+      },
+      "sense": {
+        "energy": 44,
+        "offset": {
+          "x": 0,
+          "y": -1
+        },
+        "view": [
+          "Wall",
+          "Empty",
+          "Empty",
+          "Empty",
+          "Empty",
+          "Empty",
+          "Empty",
+          "Empty",
+          "Empty"
+        ]
+      }
+    },
+    "source": {
+      "action": "Eat",
+      "evidence": "ev-step-000002",
+      "felt": {
+        "energy": 72,
+        "event": "Ate",
+        "slept": false
+      },
+      "sense": {
+        "energy": 48,
+        "offset": {
+          "x": 0,
+          "y": 1
+        },
+        "view": [
+          "Empty",
+          "Empty",
+          "Empty",
+          "Empty",
+          "Food",
+          "Empty",
+          "Empty",
+          "Empty",
+          "Empty"
+        ]
+      }
+    }
+  },
+  "first_veto": null
+}

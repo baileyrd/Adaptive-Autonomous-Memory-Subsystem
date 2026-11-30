@@ -1,0 +1,70 @@
+{
+  "counts": {
+    "changed_action": 0,
+    "from_b": 0,
+    "from_training": 0,
+    "repeated_error_observations": 0,
+    "selected": 0,
+    "vetoes": 488
+  },
+  "evaluation_felt_records": 255,
+  "first_changed_example": null,
+  "first_veto": {
+    "correction": [
+      {
+        "action": "North",
+        "evidence": "ev-step-000207",
+        "felt": {
+          "energy": 70,
+          "event": "Moved",
+          "slept": false
+        },
+        "sense": {
+          "energy": 72,
+          "offset": {
+            "x": 0,
+            "y": 1
+          },
+          "view": [
+            "Empty",
+            "Empty",
+            "Empty",
+            "Empty",
+            "Empty",
+            "Empty",
+            "Empty",
+            "Empty",
+            "Empty"
+          ]
+        }
+      }
+    ],
+    "meal": {
+      "action": "Eat",
+      "evidence": "ev-step-000002",
+      "felt": {
+        "energy": 72,
+        "event": "Ate",
+        "slept": false
+      },
+      "sense": {
+        "energy": 48,
+        "offset": {
+          "x": 0,
+          "y": 1
+        },
+        "view": [
+          "Empty",
+          "Empty",
+          "Empty",
+          "Empty",
+          "Food",
+          "Empty",
+          "Empty",
+          "Empty",
+          "Empty"
+        ]
+      }
+    }
+  }
+}
