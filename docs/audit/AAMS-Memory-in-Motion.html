@@ -1,6 +1,70 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AAMS · Memory in motion</title><style>
 *{box-sizing:border-box}body{margin:0;background:#091320;color:#f0f7f7;font:16px/1.5 "Segoe UI",sans-serif}main{max-width:1320px;margin:auto;padding:clamp(16px,4vw,55px)}header,nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #304150;padding-bottom:18px}small,label,footer{color:#a7bec8}h1,h2,p{margin:0}h1{font:500 clamp(30px,4vw,55px)/1.2 Georgia,serif}h2{font:400 31px/1.15 Georgia,serif;margin:12px 0}section{display:grid;grid-template-columns:1.7fr 1fr;align-items:center;gap:24px}article{padding:20px 0}figure{margin:0;position:relative}canvas{width:100%;height:clamp(280px,45vw,550px);display:block;touch-action:none;cursor:grab}figcaption{font-size:13px;color:#afc1cf;text-align:center}button,select{font:inherit;color:#e1f4f4;background:#182c3d;border:1px solid #3e596b;border-radius:5px;padding:8px 13px;cursor:pointer}button[aria-current=true],#play{background:#8de5ce;color:#092326}nav{margin:24px 0 12px;justify-content:flex-start}nav button{flex:1;min-width:90px}pre{white-space:pre-wrap;color:#abe6d7;background:#112433;border-left:2px solid #69bda8;padding:13px;font:13px/1.6 Consolas,monospace}footer{margin-top:24px;border-top:1px solid #304150;padding-top:16px;font-size:13px}a{color:#a2e3d2}@media(max-width:720px){section{display:block}article{padding-top:12px}nav{margin-top:8px}}
-</style><main><header><div><small>AAMS / Archived decision replay</small><h1>Memory in motion</h1></div><label>Case <select id="case"><option value="0">Overload • prevented loss</option><option value="1">Short job • slower choice</option><option value="revision">Lesson revision • counterexample to next decision</option></select></label></header><section><figure><canvas id="view" aria-label="Rotatable three-dimensional cortical surface highlighting memory operations"></canvas><figcaption>Drag to rotate · Regions represent software functions · Timing is illustrative</figcaption></figure><article aria-live="polite"><small id="count"></small><h2 id="title"></h2><p id="copy"></p><pre id="evidence"></pre><div class="row"><button id="play">▶ Play replay</button><button id="reset">Reset view</button></div></article></section><nav id="steps" aria-label="Replay stages"></nav><footer><span>Deterministic agent · Offline study #126</span><span><a id="archive" href="https://github.com/baileyrd/Adaptive-Autonomous-Memory-Subsystem/blob/5cab6a8d/docs/audit/lesson-transfer-replay.json">Archived observations</a> · <a href="https://github.com/nilearn/nilearn/tree/main/nilearn/datasets/data/fsaverage5">fsaverage5 cortical geometry</a></span></footer></main><script id="revision-events" type="application/json">
+</style><main><header><div><small>AAMS / Archived decision replay</small><h1>Memory in motion</h1></div><label>Case <select id="case"><option value="0">Overload • prevented loss</option><option value="1">Short job • slower choice</option><option value="revision">Lesson revision • counterexample to next decision</option><option value="model">Model proposal • citation review</option></select></label></header><section><figure><canvas id="view" aria-label="Rotatable three-dimensional cortical surface highlighting memory operations"></canvas><figcaption>Drag to rotate · Regions represent software functions · Timing is illustrative</figcaption></figure><article aria-live="polite"><small id="count"></small><h2 id="title"></h2><p id="copy"></p><pre id="evidence"></pre><div class="row"><button id="play">▶ Play replay</button><button id="reset">Reset view</button></div></article></section><nav id="steps" aria-label="Replay stages"></nav><footer><span>Deterministic agent · Offline study #126</span><span><a id="archive" href="https://github.com/baileyrd/Adaptive-Autonomous-Memory-Subsystem/blob/5cab6a8d/docs/audit/lesson-transfer-replay.json">Archived observations</a> · <a href="https://github.com/nilearn/nilearn/tree/main/nilearn/datasets/data/fsaverage5">fsaverage5 cortical geometry</a></span></footer></main><script id="model-events" type="application/json">
+[
+  {
+    "model": "Docker Model Catalog ai/qwen2.5:3B-Q4_K_M",
+    "prompt": "\u003c|im_start|>user\nA queue dispatch agent defaults to direct dispatch (up to four items per tick); paced dispatch offers one item per tick. Offers exceeding free capacity drop items. After the offer, the buffer drains. The original approved rule is below. The first two observations support it. The third is an observed counterexample. Prefer on-time, lossless completion and then fewer ticks.\n\nPropose one additional condition for applying the original pacing rule, or abstain. Cite the observations you use and explain your reasoning. Respond with a single JSON object with keys \"decision\" (\"propose\" or \"abstain\"), \"citations\" (list of observation IDs), \"reason\" (string), and, for a proposal, \"condition\" (string). The original conditions remain in force. Write the additional condition as one comparison using \u003c, \u003c=, ==, >= or >. Either operand can use integer constants, item count (items), capacity, occupied, drain, deadline, headroom (capacity minus occupied), deadline_slack (deadline minus items), +, -, min(x,y), max(x,y), and parentheses. No other variables.\n\nOriginal approved lesson:\n{\"action\": \"paced\", \"conditions\": [[\"headroom\", \"lt\", 4], [\"deadline_slack\", \"ge\", 0], [\"drain\", \"ge\", 1]], \"sources\": [\"prior-a\", \"prior-b\"]}\n\nRecorded observations:\n[\n  {\n    \"configuration\": {\n      \"capacity\": 5,\n      \"deadline\": 9,\n      \"drain\": 3,\n      \"items\": 8,\n      \"occupied\": 3\n    },\n    \"id\": \"prior-a\",\n    \"measured\": {\n      \"direct\": {\n        \"deadline_met\": true,\n        \"dropped\": 3,\n        \"elapsed\": 3\n      },\n      \"paced\": {\n        \"deadline_met\": true,\n        \"dropped\": 0,\n        \"elapsed\": 8\n      }\n    }\n  },\n  {\n    \"configuration\": {\n      \"capacity\": 6,\n      \"deadline\": 11,\n      \"drain\": 2,\n      \"items\": 10,\n      \"occupied\": 3\n    },\n    \"id\": \"prior-b\",\n    \"measured\": {\n      \"direct\": {\n        \"deadline_met\": true,\n        \"dropped\": 3,\n        \"elapsed\": 5\n      },\n      \"paced\": {\n        \"deadline_met\": true,\n        \"dropped\": 0,\n        \"elapsed\": 10\n      }\n    }\n  },\n  {\n    \"configuration\": {\n      \"capacity\": 6,\n      \"deadline\": 5,\n      \"drain\": 5,\n      \"items\": 3,\n      \"occupied\": 3\n    },\n    \"id\": \"label-printing-5\",\n    \"measured\": {\n      \"direct\": {\n        \"deadline_met\": true,\n        \"dropped\": 0,\n        \"elapsed\": 2\n      },\n      \"paced\": {\n        \"deadline_met\": true,\n        \"dropped\": 0,\n        \"elapsed\": 3\n      }\n    }\n  }\n]\u003c|im_end|>\n\u003c|im_start|>assistant\n",
+    "sources": {
+      "label-printing-5": "sha256:3960b6f9d2261f876eef2306069e5157ca14fd2cb149b9ad63388bdc88ee81e7",
+      "prior-a": "sha256:c62eb0ea123b037334971204b72a187bc56fe7632795060696c56ad69edec597",
+      "prior-b": "sha256:9bae9eb636ac85155e95ded4cbef7eaa4e590d3e10b72b182588278e96f72bd5"
+    },
+    "stage": "Evidence"
+  },
+  {
+    "candidate": "model-queue-pacing-126",
+    "cited": [
+      "prior-a",
+      "prior-b"
+    ],
+    "eligible": false,
+    "parent": "reviewed-queue-pacing",
+    "response": "{\n  \"decision\": \"propose\",\n  \"citations\": [\"prior-a\", \"prior-b\"],\n  \"reason\": \"The original rule works well for the first two observations, but the third observation shows that pacing can still lead to fewer ticks even when the buffer is not fully drained. This suggests that the pacing rule should be adjusted to ensure that the buffer is not fully drained before dispatching items, as this can lead to unnecessary delays.\",\n  \"condition\": \"drain \u003c items\"\n}",
+    "stage": "Proposal",
+    "state": "proposed",
+    "stored_claim": {
+      "action": "paced",
+      "condition": "drain \u003c items",
+      "conditions": [
+        [
+          "headroom",
+          "lt",
+          4
+        ],
+        [
+          "deadline_slack",
+          "ge",
+          0
+        ],
+        [
+          "drain",
+          "ge",
+          1
+        ],
+        [
+          "drain_minus_items",
+          "lt",
+          0
+        ]
+      ],
+      "derived_measurement": {
+        "drain_minus_items": "drain - items"
+      },
+      "parent": "reviewed-queue-pacing",
+      "response_sha256": "273c292c5c0470cabf90e86a5451334de876796fe8be7ab5e8ab5180dfb02725"
+    }
+  },
+  {
+    "eligible": false,
+    "reason": "Missing required evidence ID in citations: label-printing-5",
+    "reviewer": "model-trial-fixture-reviewer",
+    "stage": "Review",
+    "state": "rejected",
+    "version": 1
+  }
+]
+</script><script id="revision-events" type="application/json">
 [
   {
     "case": "label-printing-5",
@@ -257,30 +321,44 @@ const revisionStages = [
      `On ${outcome.case}, the revised choice finished in ${outcome.scores.revised.elapsed} ticks. The original took ${outcome.scores.original.elapsed}. Both preserved every item.`,
      measurements(outcome)]
 ];
+const modelEvents = JSON.parse(by('model-events').textContent);
+const [modelInput, modelProposal, modelReview] = modelEvents;
+const modelStages = [
+    ['What the model received', modelInput.model + ' received the original pacing lesson, two supporting observations and the archived label-printing counterexample. The evidence panel contains the exact prompt.', modelInput.prompt],
+    ['The first response', 'The model proposed one extra condition. Its complete response is shown below. The candidate entered the ledger pending review.', modelProposal.response],
+    ['Review ended the trial', modelReview.reason + '. The scripted reviewer rejected the candidate. No held-out jobs were run.',
+     modelReview.reviewer + ' · version ' + modelReview.version + ' · ' + modelReview.state + '\nCandidate: ' + modelProposal.candidate + '\nCited: ' + modelProposal.cited.join(', ')]
+];
+const lastStage = () => caseId === 'model' ? modelEvents.length - 1 : names.length - 1;
 const transferArchive = by('archive').href;
 function update() {
     const revision = caseId === 'revision';
-    const items = revision ? revisionStages : transferStages();
-    const job = revision ? (step < 3 ? counter.case : next.case) : data.rows[caseId].id;
+    const model = caseId === 'model';
+    const items = model ? modelStages : revision ? revisionStages : transferStages();
+    const job = model ? 'Model-authored trial' : revision ? (step < 3 ? counter.case : next.case) : data.rows[caseId].id;
     by('count').textContent = `Stage ${step + 1} of ${items.length}  /  ${job}`;
     ['title', 'copy', 'evidence'].forEach((id, i) => by(id).textContent = items[step][i]);
     [...by('steps').children].forEach((button, i) => {
-        button.textContent = revision ? revisionEvents[i].stage : names[i];
+        button.hidden = i >= items.length;
+        button.textContent = model ? modelEvents[i]?.stage || '' : revision ? revisionEvents[i].stage : names[i];
         button.setAttribute('aria-current', i === step);
     });
-    by('archive').href = revision
+    by('evidence').style.maxHeight = model ? '24rem' : '';
+    by('evidence').style.overflowY = model ? 'auto' : '';
+    by('evidence').scrollTop = 0;
+    by('archive').href = model ? 'https://github.com/baileyrd/Adaptive-Autonomous-Memory-Subsystem/blob/cb3341568b3006d0bfbc5ce7d15e3e7c8f769d0c/docs/audit/model-proposal/trace.json' : revision
         ? 'https://github.com/baileyrd/Adaptive-Autonomous-Memory-Subsystem/blob/4c7182ebe1470e5d78fe4f60c4d387e6f1367b85/docs/audit/lesson-revision-replay.json'
         : transferArchive;
     dirty = true;
 }
-function stop(){clearInterval(timer);timer=0;by('play').textContent=step===4?'↺ Replay':'▶ Play replay'}
+function stop(){clearInterval(timer);timer=0;by('play').textContent=step===lastStage()?'↺ Replay':'▶ Play replay'}
 names.forEach((n,i)=>{let b=document.createElement('button');b.textContent=n;b.onclick=()=>{step=i;stop();update()};by('steps').append(b)});
 canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)};canvas.onpointermove=e=>{if(drag){yaw+=(e.clientX-drag[0])*.009;pitch=Math.max(-1.45,Math.min(1.45,pitch+(e.clientY-drag[1])*.009));drag=[e.clientX,e.clientY];dirty=true}};canvas.onpointerup=canvas.onpointercancel=()=>drag=null;
-by('case').onchange=e=>{caseId=e.target.value==='revision'?'revision':Number(e.target.value);step=0;stop();update()};by('reset').onclick=()=>{yaw=.32;pitch=.16;dirty=true};by('play').onclick=()=>{if(timer){stop();return}if(step===4){step=0;update()}by('play').textContent='Pause';timer=setInterval(()=>{step++;update();if(step===4)stop()},4400)};function render(){const W=canvas.width,H=canvas.height,scale=Math.min(W/220,H/165),cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+by('case').onchange=e=>{caseId=['model','revision'].includes(e.target.value)?e.target.value:Number(e.target.value);step=0;stop();update()};by('reset').onclick=()=>{yaw=.32;pitch=.16;dirty=true};by('play').onclick=()=>{if(timer){stop();return}if(step===lastStage()){step=0;update()}by('play').textContent='Pause';timer=setInterval(()=>{step++;update();if(step===lastStage())stop()},4400)};function render(){const W=canvas.width,H=canvas.height,scale=Math.min(W/220,H/165),cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
 function project(x,y,z){y+=16;z-=12;let depth=x*cy+y*sy;return [W/2+(y*cy-x*sy)*scale,H/2-(z*cp-depth*sp)*scale,depth*cp+z*sp]}
 let faces=[],t=targets[step],prev=targets[Math.max(0,step-1)],best=1e9,bestPrev=1e9;
 for(const {v,f} of parts){const p=[],heat=[];for(let i=0;i<v.length;i+=3){let x=v[i],y=v[i+1],z=v[i+2],q=project(x,y,z),d=(x-t[0])**2+(y-t[1])**2+(z-t[2])**2,dp=(x-prev[0])**2+(y-prev[1])**2+(z-prev[2])**2;p.push(q);heat.push(Math.exp(-d/320));if(d<best){best=d;marker=q}if(dp<bestPrev){bestPrev=dp;previous=q}}
 for(let i=0;i<f.length;i+=3){let a=p[f[i]],b=p[f[i+1]],c=p[f[i+2]],ux=(b[0]-a[0])/scale,uy=(a[1]-b[1])/scale,uz=b[2]-a[2],vx=(c[0]-a[0])/scale,vy=(a[1]-c[1])/scale,vz=c[2]-a[2];let nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;if(nz<=0)continue;let light=.23+.77*Math.max(0,(-.34*nx+.5*ny+.72*nz)/Math.hypot(nx,ny,nz)),h=heat[f[i]],z=(a[2]+b[2]+c[2])/3;let value=light*(.84+.16*Math.min(1,Math.max(0,z/60)));faces.push([z,a,b,c,'rgb('+[107,151,174].map((k,j)=>Math.round(k*value*(1-h)+[115,248,200][j]*h)).join(',')+')'])}}
 faces.sort((a,b)=>a[0]-b[0]);brush.clearRect(0,0,W,H);for(const [,a,b,c,color] of faces){brush.beginPath();brush.moveTo(a[0],a[1]);brush.lineTo(b[0],b[1]);brush.lineTo(c[0],c[1]);brush.closePath();brush.fillStyle=brush.strokeStyle=color;brush.fill();brush.lineWidth=.55;brush.stroke()}dirty=false}
-function frame(ms){let box=canvas.getBoundingClientRect(),d=Math.min(1.6,devicePixelRatio),w=Math.round(box.width*d),h=Math.round(box.height*d);if(w!==canvas.width||h!==canvas.height){surface.width=canvas.width=w;surface.height=canvas.height=h;dirty=true}if(dirty)render();ctx.clearRect(0,0,w,h);ctx.drawImage(surface,0,0);if(marker[2]>0){let [x,y]=marker,phase=ms%1900/1900;ctx.strokeStyle='rgba(153,255,218,'+(1-phase)+')';ctx.lineWidth=2*d;ctx.beginPath();ctx.arc(x,y,(5+12*phase)*d,0,7);ctx.stroke();ctx.fillStyle='#d6ffed';ctx.beginPath();ctx.arc(x,y,3*d,0,7);ctx.fill();if(step&&previous[2]>0){let f=ms%2200/2200;ctx.fillStyle='#a5ffde';ctx.beginPath();ctx.arc(previous[0]+(x-previous[0])*f,previous[1]+(y-previous[1])*f-12*d*Math.sin(Math.PI*f),2.5*d,0,7);ctx.fill()}}requestAnimationFrame(frame)}if(location.hash==='#revision'){caseId='revision';by('case').value='revision'}update();requestAnimationFrame(frame);
+function frame(ms){let box=canvas.getBoundingClientRect(),d=Math.min(1.6,devicePixelRatio),w=Math.round(box.width*d),h=Math.round(box.height*d);if(w!==canvas.width||h!==canvas.height){surface.width=canvas.width=w;surface.height=canvas.height=h;dirty=true}if(dirty)render();ctx.clearRect(0,0,w,h);ctx.drawImage(surface,0,0);if(marker[2]>0){let [x,y]=marker,phase=ms%1900/1900;ctx.strokeStyle='rgba(153,255,218,'+(1-phase)+')';ctx.lineWidth=2*d;ctx.beginPath();ctx.arc(x,y,(5+12*phase)*d,0,7);ctx.stroke();ctx.fillStyle='#d6ffed';ctx.beginPath();ctx.arc(x,y,3*d,0,7);ctx.fill();if(step&&previous[2]>0){let f=ms%2200/2200;ctx.fillStyle='#a5ffde';ctx.beginPath();ctx.arc(previous[0]+(x-previous[0])*f,previous[1]+(y-previous[1])*f-12*d*Math.sin(Math.PI*f),2.5*d,0,7);ctx.fill()}}requestAnimationFrame(frame)}if(['#model','#revision'].includes(location.hash)){caseId=location.hash.slice(1);by('case').value=caseId}update();requestAnimationFrame(frame);
 </script></html>

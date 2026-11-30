@@ -1,0 +1,98 @@
+{
+  "disposition": "rejected",
+  "downstream": null,
+  "evaluated_pairs": 0,
+  "events": [
+    {
+      "model": "Docker Model Catalog ai/qwen2.5:3B-Q4_K_M",
+      "prompt": "<|im_start|>user\nA queue dispatch agent defaults to direct dispatch (up to four items per tick); paced dispatch offers one item per tick. Offers exceeding free capacity drop items. After the offer, the buffer drains. The original approved rule is below. The first two observations support it. The third is an observed counterexample. Prefer on-time, lossless completion and then fewer ticks.\n\nPropose one additional condition for applying the original pacing rule, or abstain. Cite the observations you use and explain your reasoning. Respond with a single JSON object with keys \"decision\" (\"propose\" or \"abstain\"), \"citations\" (list of observation IDs), \"reason\" (string), and, for a proposal, \"condition\" (string). The original conditions remain in force. Write the additional condition as one comparison using <, <=, ==, >= or >. Either operand can use integer constants, item count (items), capacity, occupied, drain, deadline, headroom (capacity minus occupied), deadline_slack (deadline minus items), +, -, min(x,y), max(x,y), and parentheses. No other variables.\n\nOriginal approved lesson:\n{\"action\": \"paced\", \"conditions\": [[\"headroom\", \"lt\", 4], [\"deadline_slack\", \"ge\", 0], [\"drain\", \"ge\", 1]], \"sources\": [\"prior-a\", \"prior-b\"]}\n\nRecorded observations:\n[\n  {\n    \"configuration\": {\n      \"capacity\": 5,\n      \"deadline\": 9,\n      \"drain\": 3,\n      \"items\": 8,\n      \"occupied\": 3\n    },\n    \"id\": \"prior-a\",\n    \"measured\": {\n      \"direct\": {\n        \"deadline_met\": true,\n        \"dropped\": 3,\n        \"elapsed\": 3\n      },\n      \"paced\": {\n        \"deadline_met\": true,\n        \"dropped\": 0,\n        \"elapsed\": 8\n      }\n    }\n  },\n  {\n    \"configuration\": {\n      \"capacity\": 6,\n      \"deadline\": 11,\n      \"drain\": 2,\n      \"items\": 10,\n      \"occupied\": 3\n    },\n    \"id\": \"prior-b\",\n    \"measured\": {\n      \"direct\": {\n        \"deadline_met\": true,\n        \"dropped\": 3,\n        \"elapsed\": 5\n      },\n      \"paced\": {\n        \"deadline_met\": true,\n        \"dropped\": 0,\n        \"elapsed\": 10\n      }\n    }\n  },\n  {\n    \"configuration\": {\n      \"capacity\": 6,\n      \"deadline\": 5,\n      \"drain\": 5,\n      \"items\": 3,\n      \"occupied\": 3\n    },\n    \"id\": \"label-printing-5\",\n    \"measured\": {\n      \"direct\": {\n        \"deadline_met\": true,\n        \"dropped\": 0,\n        \"elapsed\": 2\n      },\n      \"paced\": {\n        \"deadline_met\": true,\n        \"dropped\": 0,\n        \"elapsed\": 3\n      }\n    }\n  }\n]<|im_end|>\n<|im_start|>assistant\n",
+      "sources": {
+        "label-printing-5": "sha256:3960b6f9d2261f876eef2306069e5157ca14fd2cb149b9ad63388bdc88ee81e7",
+        "prior-a": "sha256:c62eb0ea123b037334971204b72a187bc56fe7632795060696c56ad69edec597",
+        "prior-b": "sha256:9bae9eb636ac85155e95ded4cbef7eaa4e590d3e10b72b182588278e96f72bd5"
+      },
+      "stage": "Evidence"
+    },
+    {
+      "candidate": "model-queue-pacing-126",
+      "cited": [
+        "prior-a",
+        "prior-b"
+      ],
+      "eligible": false,
+      "parent": "reviewed-queue-pacing",
+      "response": "{\n  \"decision\": \"propose\",\n  \"citations\": [\"prior-a\", \"prior-b\"],\n  \"reason\": \"The original rule works well for the first two observations, but the third observation shows that pacing can still lead to fewer ticks even when the buffer is not fully drained. This suggests that the pacing rule should be adjusted to ensure that the buffer is not fully drained before dispatching items, as this can lead to unnecessary delays.\",\n  \"condition\": \"drain < items\"\n}",
+      "stage": "Proposal",
+      "state": "proposed",
+      "stored_claim": {
+        "action": "paced",
+        "condition": "drain < items",
+        "conditions": [
+          [
+            "headroom",
+            "lt",
+            4
+          ],
+          [
+            "deadline_slack",
+            "ge",
+            0
+          ],
+          [
+            "drain",
+            "ge",
+            1
+          ],
+          [
+            "drain_minus_items",
+            "lt",
+            0
+          ]
+        ],
+        "derived_measurement": {
+          "drain_minus_items": "drain - items"
+        },
+        "parent": "reviewed-queue-pacing",
+        "response_sha256": "273c292c5c0470cabf90e86a5451334de876796fe8be7ab5e8ab5180dfb02725"
+      }
+    },
+    {
+      "eligible": false,
+      "reason": "Missing required evidence ID in citations: label-printing-5",
+      "reviewer": "model-trial-fixture-reviewer",
+      "stage": "Review",
+      "state": "rejected",
+      "version": 1
+    }
+  ],
+  "frozen_pairs": 6,
+  "model_usage": {
+    "completion_tokens": 102,
+    "prompt_tokens": 666,
+    "total_tokens": 768
+  },
+  "pins": {
+    "completion.json": "7a35f84eed4f9873e11911c7c8cdf90943bc0cf511ead37f5948999508746ab3",
+    "input.txt": "dce2c1aeaa780dad21c6e47dc11bd029ae215745d0269f775e18180181a2d434",
+    "protocol.json": "24d3ee21711cebe65d77b41d48ba9e86e3c6a27fb36ab1891b695b55082b43eb",
+    "response.txt": "273c292c5c0470cabf90e86a5451334de876796fe8be7ab5e8ab5180dfb02725",
+    "settings.json": "fade8ec9715c5fe8e384029c3a920771aeba1123c47bbb7715100af9667ab41f"
+  },
+  "settings": {
+    "attempts": 1,
+    "backend": "CPU",
+    "context_tokens": 4096,
+    "engine": "llama-cpp-python==0.3.16",
+    "gguf_sha256": "48f4925de3417c3e259c5b460024ec9907458c52c9a7aab81269a4befd473e5e",
+    "input": "input.txt contains the complete UTF-8 ChatML prompt including role delimiters. Raw text completion in a fresh process. No system prompt, chat history, retrieval, function calls, callbacks or tools. No sample output or test feedback.",
+    "max_tokens": 640,
+    "model": "Docker Model Catalog ai/qwen2.5:3B-Q4_K_M",
+    "repeat_penalty": 1,
+    "seed": 126,
+    "stop": [
+      "<|im_end|>"
+    ],
+    "temperature": 0,
+    "threads": 4
+  }
+}
