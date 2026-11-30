@@ -33,3 +33,26 @@ jobs:
         run: PYTHONPATH=src python -m unittest discover -s tests -v
       - name: Run MCP acceptance demo
         run: python -m aams.demo
+
+  windows-replay:
+    name: Windows Python 3.11 lesson revision replay
+    runs-on: windows-latest
+    env:
+      PYTHONPATH: src
+    steps:
+      - name: Enable CRLF conversion before fresh checkout
+        run: git config --global core.autocrlf true
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Discover and run the revision replay test
+        run: python -m unittest discover -s tests -p test_lesson_revision.py -v
+      - name: Verify generated replay bytes
+        shell: cmd
+        run: python scripts/evaluate_lesson_revision.py > "%RUNNER_TEMP%\lesson-revision.json"
+      - name: Compare published SHA-256
+        run: |
+          $digest = (Get-FileHash "$env:RUNNER_TEMP\lesson-revision.json" -Algorithm SHA256).Hash
+          Write-Host "Replay SHA-256 $digest"
+          if ($digest -ne '82ddbb20d37acab4f2173b1cf10a3fa9b9b790e37bf0ffba6e4f881400a07330') { exit 1 }

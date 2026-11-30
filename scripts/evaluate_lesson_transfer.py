@@ -9,10 +9,10 @@ from pathlib import Path
 from aams.learning import CandidateState, LearningCandidate, OutcomeFeedback
 from aams.storage import AccessContext, SQLiteMemoryStore
 from cognitive_task_cases import digest
-from evaluate_cognitive_tasks import database_digest
 from evaluate_learning import TIME, review, seed
 from lesson_transfer_cases import FIELDS, LESSON, SOURCES, held_out
 from lesson_transfer_policy import choose
+from replay_ledger import database_digest
 
 PINS = (
     "9de15b215b50516b706df93648392a0bf8efc7ee3d2ee8caa4593f892322f75f",
