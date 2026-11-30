@@ -1,0 +1,15 @@
+{
+  "model": "Docker Model Catalog ai/qwen2.5:3B-Q4_K_M",
+  "gguf_sha256": "48f4925de3417c3e259c5b460024ec9907458c52c9a7aab81269a4befd473e5e",
+  "engine": "llama-cpp-python==0.3.16",
+  "backend": "CPU",
+  "context_tokens": 4096,
+  "threads": 4,
+  "max_tokens": 640,
+  "temperature": 0,
+  "seed": 126,
+  "repeat_penalty": 1,
+  "stop": ["<|im_end|>"],
+  "input": "input.txt contains the complete UTF-8 ChatML prompt including role delimiters. Raw text completion in a fresh process. No system prompt, chat history, retrieval, function calls, callbacks or tools. No sample output or test feedback.",
+  "attempts": 1
+}

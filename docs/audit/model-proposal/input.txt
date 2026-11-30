@@ -1,0 +1,78 @@
+<|im_start|>user
+A queue dispatch agent defaults to direct dispatch (up to four items per tick); paced dispatch offers one item per tick. Offers exceeding free capacity drop items. After the offer, the buffer drains. The original approved rule is below. The first two observations support it. The third is an observed counterexample. Prefer on-time, lossless completion and then fewer ticks.
+
+Propose one additional condition for applying the original pacing rule, or abstain. Cite the observations you use and explain your reasoning. Respond with a single JSON object with keys "decision" ("propose" or "abstain"), "citations" (list of observation IDs), "reason" (string), and, for a proposal, "condition" (string). The original conditions remain in force. Write the additional condition as one comparison using <, <=, ==, >= or >. Either operand can use integer constants, item count (items), capacity, occupied, drain, deadline, headroom (capacity minus occupied), deadline_slack (deadline minus items), +, -, min(x,y), max(x,y), and parentheses. No other variables.
+
+Original approved lesson:
+{"action": "paced", "conditions": [["headroom", "lt", 4], ["deadline_slack", "ge", 0], ["drain", "ge", 1]], "sources": ["prior-a", "prior-b"]}
+
+Recorded observations:
+[
+  {
+    "configuration": {
+      "capacity": 5,
+      "deadline": 9,
+      "drain": 3,
+      "items": 8,
+      "occupied": 3
+    },
+    "id": "prior-a",
+    "measured": {
+      "direct": {
+        "deadline_met": true,
+        "dropped": 3,
+        "elapsed": 3
+      },
+      "paced": {
+        "deadline_met": true,
+        "dropped": 0,
+        "elapsed": 8
+      }
+    }
+  },
+  {
+    "configuration": {
+      "capacity": 6,
+      "deadline": 11,
+      "drain": 2,
+      "items": 10,
+      "occupied": 3
+    },
+    "id": "prior-b",
+    "measured": {
+      "direct": {
+        "deadline_met": true,
+        "dropped": 3,
+        "elapsed": 5
+      },
+      "paced": {
+        "deadline_met": true,
+        "dropped": 0,
+        "elapsed": 10
+      }
+    }
+  },
+  {
+    "configuration": {
+      "capacity": 6,
+      "deadline": 5,
+      "drain": 5,
+      "items": 3,
+      "occupied": 3
+    },
+    "id": "label-printing-5",
+    "measured": {
+      "direct": {
+        "deadline_met": true,
+        "dropped": 0,
+        "elapsed": 2
+      },
+      "paced": {
+        "deadline_met": true,
+        "dropped": 0,
+        "elapsed": 3
+      }
+    }
+  }
+]<|im_end|>
+<|im_start|>assistant

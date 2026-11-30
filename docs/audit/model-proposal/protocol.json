@@ -1,0 +1,18 @@
+{
+  "fields": ["items", "capacity", "occupied", "drain", "deadline"],
+  "cases": [
+    ["card-packing-1", "short", [3, 9, 6, 7, 6]],
+    ["card-packing-2", "short", [2, 8, 6, 8, 4]],
+    ["card-packing-3", "short", [2, 9, 7, 5, 5]],
+    ["spool-loading-1", "overload", [11, 9, 6, 3, 14]],
+    ["spool-loading-2", "overload", [8, 7, 6, 2, 12]],
+    ["spool-loading-3", "overload", [3, 8, 6, 5, 5]]
+  ],
+  "baseline": "reviewed-queue-pacing",
+  "design": "Use all six pairs once. Compare complete configuration tuples against all original transfer rows, both supporting observations, and the developer-revision protocol. The case labels and inputs stay outside memory. No expected action key. Freeze decisions for all pairs before simulating either action.",
+  "scoring": "Use the existing deterministic executor and winners(): zero drops and deadline met qualify; minimum elapsed ticks wins among qualifiers. Every tied winner is correct. Delay is elapsed ticks above the fastest qualifying action for a qualifying choice. Report physical drops, elapsed ticks, missed deadlines, delayed ticks, ties between actions, equal chosen outcomes and per-pair metric increases.",
+  "success": "Strictly fewer total short-job delay ticks, zero model-arm overload drops, no increases in dropped items or missed deadlines in any pair. Report all regressions even on failure.",
+  "proposal": "One fresh completion, no tools, no examples of revised rules, no feedback, no retries. Parse an abstention or one extra predicate conjoined with the original guard. Strip optional surrounding Markdown fence only. Operands may be named integer inputs, integers, sums, differences, min or max. Preserve the response bytes. Stop if its meaning needs human completion.",
+  "review": "Require citations of the counterexample and both supporting experiences, an executable narrowing, and consistency with the measured winning action on each of those three observations. A well-formed candidate starts pending in the native ledger. A distinct scripted fixture reviewer records rejection for failed evidence checks or runs the existing validated/approved review. Only approved records may guide evaluation. Replay stops at abstention, untranslatable response or rejection.",
+  "display_case": "card-packing-1"
+}
