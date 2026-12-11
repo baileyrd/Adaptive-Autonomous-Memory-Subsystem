@@ -2,6 +2,12 @@
 
 AAMS is a local, model-independent memory service. It stores original evidence and append-only belief revisions in SQLite and exposes scoped recall and explanation through MCP.
 
+## Capabilities
+
+- `local-memory`: Local, model-independent memory service on SQLite
+- `belief-history`: Stores original evidence and append-only belief revisions
+- `scoped-recall-mcp`: Scoped recall and explanation over MCP
+
 ## Run the demo
 
 Use Python 3.11 or 3.12 from the repository root.
